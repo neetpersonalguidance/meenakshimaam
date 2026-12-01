@@ -49,6 +49,13 @@ section{padding:90px 0;position:relative}
 .btn-g{background:var(--green);color:var(--ink)}
 
 
+
+/* FREE PDFs top bar */
+.freebar{display:block;background:#111;color:#F5C518;text-align:center;font-weight:700;font-size:14px;padding:9px 12px;text-decoration:none;letter-spacing:.01em}
+.freebar b{background:#F5C518;color:#111;border-radius:6px;padding:1px 8px;margin-left:6px}
+.freebar:hover{color:#FFE58A}
+.menu a.free-nav{color:var(--fg)}
+.menu a.free-nav span{background:var(--y);color:#111;border:1.5px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;margin-left:4px}
 /* NAV */
 .nav{position:sticky;top:0;z-index:80;background:var(--navbg,rgba(255,255,255,.9));backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1.5px solid var(--line)}
 .nav .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -772,10 +779,12 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
 </svg>
 
 <!-- ================= NAV ================= -->
+<a class="freebar" href="free/">🎁 Free NEET PDFs: real PYQs with answer key <b>Download free →</b></a>
 <nav class="nav">
   <div class="wrap">
     <a href="#top" class="brand"><span class="bm">🧬</span><span>NEET Guidance<small>by Meenakshi Ma'am</small></span></a>
     <div class="menu">
+      <a href="free/" class="free-nav">🎁 Free PDFs<span>NEW</span></a>
       <a href="#notes">Study material</a>
       <a href="#how">How it works</a>
       <a href="#parents">For parents</a>
@@ -1262,7 +1271,7 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
 <footer>
   <div class="wrap ft">
     <div><b style="color:var(--fg);font-family:'Bricolage Grotesque';font-size:18px">NEET Guidance</b> by Meenakshi Ma'am<br>WhatsApp / call: <b style="color:var(--fg)">96062 53579</b></div>
-    <div class="links"><a href="#notes">Study material</a><a href="#how">How it works</a><a href="#parents">Parents</a><a href="#faq">FAQs</a><a href="#book">Book a call</a></div>
+    <div class="links"><a href="free/">Free PDFs</a><a href="#notes">Study material</a><a href="#how">How it works</a><a href="#parents">Parents</a><a href="#faq">FAQs</a><a href="#book">Book a call</a></div>
     <div>© <span id="yr"></span> NEET Guidance</div>
   </div>
 </footer>
