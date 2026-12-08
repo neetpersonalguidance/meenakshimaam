@@ -25,6 +25,7 @@ a{color:inherit}
 .hero h1 span{background:#F5C518;padding:0 8px;border-radius:8px}
 .pill{display:inline-block;background:#111;color:#F5C518;font-weight:700;font-size:13px;border-radius:30px;padding:5px 12px}
 .hero p{font-size:17px;max-width:620px;color:#333}
+.hero .who{font-size:14px;background:#FFF7D6;border:1.5px solid #111;border-radius:10px;padding:6px 12px;display:inline-block;margin:0}
 .grid{max-width:1100px;margin:0 auto;padding:18px 20px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
 .card{background:#fff;border:2px solid #111;border-radius:18px;box-shadow:6px 6px 0 #111;overflow:hidden;display:flex;flex-direction:column}
 .card .im{background:#4D7D64;padding:16px;display:grid;place-items:center}
@@ -53,6 +54,7 @@ footer{text-align:center;font-size:13px;color:#666;padding:0 20px 30px}
   <span class="pill">🎁 FREE FOR EVERY NEET ASPIRANT</span>
   <h1>Free NEET <span>PDFs</span></h1>
   <p>Real NEET previous-year questions with answer keys, made by Meenakshi Ma'am. Download, attempt with a timer, and check your score. New PDFs are added regularly.</p>
+  <p class="who" data-gate-who></p>
 </section>
 
 <section class="grid" id="list"></section>
@@ -72,12 +74,13 @@ var PDFS=[
 var COMING=['Chemistry PYQs','Physics PYQs'];
 var h='';
 PDFS.forEach(function(p){
-  h+='<article class="card"><a class="im" href="'+p.page+'"><img src="'+p.img+'" alt="'+p.title+' cover" loading="lazy"></a><div class="bd"><span class="tag">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="row"><a class="btn y" href="'+p.pdf+'" download>Download ↓</a><a class="btn" href="'+p.page+'">Details</a></div></div></article>';
+  h+='<article class="card"><a class="im" href="'+p.page+'"><img src="'+p.img+'" alt="'+p.title+' cover" loading="lazy"></a><div class="bd"><span class="tag">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="row"><a class="btn y" href="'+p.pdf+'" download data-gate data-title="'+p.title+'">Download ↓</a><a class="btn" href="'+p.page+'">Details</a></div></div></article>';
 });
 COMING.forEach(function(t){
   h+='<article class="card soon"><div class="im">Coming soon</div><div class="bd"><span class="tag">Coming soon</span><h3>'+t+'</h3><p>Follow on Instagram to know when it drops.</p></div></article>';
 });
 document.getElementById('list').innerHTML=h;
 </script>
+<script src="gate.js"></script>
 </body>
 </html>
