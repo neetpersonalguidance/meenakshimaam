@@ -5,6 +5,7 @@
 (function(){
   // Paste the Google Apps Script "Web app" URL here (see free/APPS-SCRIPT.md).
   var ENDPOINT = '';
+  var WA = '919606253579';
 
   var KEY = 'ng-lead';
   var SITE = 'https://neetpersonalguidance.github.io/meenakshimaam/';
@@ -53,6 +54,11 @@
   '.gt button[type=submit]:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}'+
   '.gt .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#111}'+
   '.gt .fine{font-size:11.5px;color:#666;margin:10px 0 0;text-align:center}'+
+  '.gt .wa{display:block;text-align:center;text-decoration:none;margin-top:14px;font-weight:800;font-size:17px;padding:14px;border:2px solid #111;border-radius:12px;background:#25D366;color:#fff;box-shadow:4px 4px 0 #111}'+
+  '.gt .wa:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}'+
+  '.gt .wa small{display:block;font-weight:500;font-size:12px;opacity:.95}'+
+  '.gt .skip{display:block;text-align:center;margin-top:12px;font-size:12.5px;color:#666;cursor:pointer;text-decoration:underline;background:none;border:0;width:100%;font-family:inherit}'+
+  '.gt .done{display:none}.gt.s2 .s1{display:none}.gt.s2 .done{display:block}'+
   '.gt-who{font-size:12.5px;opacity:.85;margin-top:6px;text-align:center}'+
   '.gt-who a{cursor:pointer;text-decoration:underline}'+
   '.gt-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#F5C518;font:700 14px Inter,Lexend,system-ui,sans-serif;padding:10px 16px;border-radius:30px;z-index:10000;box-shadow:3px 3px 0 #F5C518}';
@@ -62,17 +68,25 @@
   bg.innerHTML=''+
   '<form class="gt" novalidate aria-labelledby="gtT">'+
     '<button type="button" class="x" aria-label="Close">×</button>'+
+    '<div class="s1">'+
     '<h3 id="gtT">Unlock <span>all free PDFs</span></h3>'+
     '<p class="sub">Fill this once. Every free PDF on this site opens for you after that.</p>'+
     '<label for="gtN">Your name</label>'+
     '<input id="gtN" name="name" autocomplete="name" maxlength="60" required>'+
     '<label for="gtP">Phone / WhatsApp number</label>'+
     '<div class="ph"><b>+91</b><input id="gtP" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number" required></div>'+
-    '<label for="gtE">Email <i>(optional, we\'ll email you the PDF too)</i></label>'+
+    '<label for="gtE">Email <i>(optional)</i></label>'+
     '<input id="gtE" name="email" type="email" inputmode="email" autocomplete="email" maxlength="80">'+
     '<div class="err" role="alert"></div>'+
     '<button type="submit">Unlock &amp; download ↓</button>'+
     '<p class="fine">Ma\'am\'s team may message you on WhatsApp about NEET guidance. No spam.</p>'+
+    '</div>'+
+    '<div class="done">'+
+      '<h3>Last step, <span>tap send</span> ✓</h3>'+
+      '<p class="sub">Send your details to Ma\'am on WhatsApp. Your PDF downloads at the same time, and all free PDFs stay unlocked.</p>'+
+      '<a class="wa" target="_blank" rel="noopener">Send on WhatsApp ↓<small>PDF downloads too · 96062 53579</small></a>'+
+      '<button type="button" class="skip">No WhatsApp? Just download</button>'+
+    '</div>'+
   '</form>';
   document.body.appendChild(bg);
 
@@ -80,7 +94,7 @@
       eI=form.querySelector('#gtE'), err=form.querySelector('.err'), pending=null;
 
   function open(link){
-    pending=link; err.textContent='';
+    pending=link; err.textContent=''; form.classList.remove('s2');
     var l=getLead(); if(l){ nI.value=l.name; pI.value=l.phone; eI.value=l.email||''; }
     bg.classList.add('on'); setTimeout(function(){ nI.focus(); },60);
   }
@@ -102,12 +116,23 @@
     if(!/^[6-9]\d{9}$/.test(phone)){ err.textContent='Please enter a valid 10-digit mobile number.'; pI.focus(); return; }
     if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent='That email looks wrong. Fix it or leave it empty.'; eI.focus(); return; }
     var lead={name:name, phone:phone, email:email, at:Date.now()};
-    setLead(lead);
-    var link=pending; close();
-    if(link){ send('Sign-up', lead, link); download(link); }
-    toast(email ? 'Unlocked ✓ Downloading… also sent to your email' : 'Unlocked ✓ Downloading…');
-    markWho();
+    setLead(lead); markWho();
+    var link=pending;
+    if(link) send('Sign-up', lead, link);
+    var pdf=link ? (link.getAttribute('data-title')||link.textContent.trim()) : 'free PDFs';
+    var msg='Hi Ma\'am 👋 I want the free PDF: '+pdf+'\n\nName: '+name+'\nPhone: +91 '+phone+(email?'\nEmail: '+email:'')+'\n\n(from your website)';
+    waBtn.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    form.classList.add('s2');
   });
+
+  var waBtn=form.querySelector('.wa');
+  function finish(){
+    var link=pending; close();
+    if(link) download(link);
+    toast('Unlocked ✓ Downloading…');
+  }
+  waBtn.addEventListener('click', finish);           // link itself opens WhatsApp
+  form.querySelector('.skip').addEventListener('click', finish);
 
   /* ---------- wire up every gated link ---------- */
   document.addEventListener('click',function(e){
