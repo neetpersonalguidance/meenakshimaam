@@ -2,7 +2,7 @@
    Counts page visits, free PDF downloads and WhatsApp button taps.
    Paste the Measurement ID (starts with G-) below. Empty = nothing is loaded. */
 (function(){
-  var GA_ID = '';
+  var GA_ID = 'G-78WT64N02W';
   window.ngTrack = function(){};
   if(!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
 
