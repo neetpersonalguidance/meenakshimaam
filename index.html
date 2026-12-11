@@ -1328,7 +1328,7 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var NUM = "919606253579";
 function waURL(t){ return "https://wa.me/"+NUM+"?text="+encodeURIComponent(t); }
-var WA_DEF = waURL("Hi Ma'am, I want to know more about NEET Guidance 🙏");
+var WA_DEF = waURL("Hi Ma'am, I want to know more about NEET Guidance.");
 document.querySelectorAll('.wa-link').forEach(function(a){ a.href = WA_DEF; });
 document.querySelectorAll('.wa-parent').forEach(function(a){ a.href = waURL("Hello Ma'am, I'm a parent of a NEET aspirant and would like to know more about NEET Guidance."); });
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -1550,7 +1550,7 @@ document.getElementById('lbPrev').onclick=function(){ openLb(curI-1); };
 document.getElementById('lbNext').onclick=function(){ openLb(curI+1); };
 document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open')) return; if(e.key==='Escape') closeLb(); if(e.key==='ArrowRight') openLb(curI+1); if(e.key==='ArrowLeft') openLb(curI-1); });
 lbImg.addEventListener('contextmenu',function(e){ e.preventDefault(); });
-document.querySelectorAll('.wa-demo').forEach(function(a){ a.href=waURL("Hi Ma'am, can I get a free demo chapter of the NEET Guidance study material? 🙏"); });
+document.querySelectorAll('.wa-demo').forEach(function(a){ a.href=waURL("Hi Ma'am, can I get a free demo chapter of the NEET Guidance study material?"); });
 
 /* ---------- review screenshots -> lightbox ---------- */
 var fullCache={}; function preload(src){ if(fullCache[src]) return fullCache[src]; var i=new Image(); i.decoding='async'; i.src=src; fullCache[src]=i.decode?i.decode().catch(function(){}):Promise.resolve(); return fullCache[src]; }

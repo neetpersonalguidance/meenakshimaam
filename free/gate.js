@@ -120,7 +120,7 @@
     var link=pending;
     if(link) send('Sign-up', lead, link);
     var pdf=link ? (link.getAttribute('data-title')||link.textContent.trim()) : 'free PDFs';
-    var msg='Hi Ma\'am 👋 I want the free PDF: '+pdf+'\n\nName: '+name+'\nPhone: +91 '+phone+(email?'\nEmail: '+email:'')+'\n\n(from your website)';
+    var msg='Hi Ma\'am, I want the free PDF: '+pdf+'\n\nName: '+name+'\nPhone: +91 '+phone+(email?'\nEmail: '+email:'')+'\n\n(from your website)';
     waBtn.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     form.classList.add('s2');
   });

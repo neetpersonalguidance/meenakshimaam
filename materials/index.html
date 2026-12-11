@@ -196,7 +196,7 @@ var SUB=[
 ];
 function orderMsg(names){
   var total=PRICE*names.length;
-  return "Hi Ma'am, I want to buy the NEET study material for "+names.join(', ')+" (₹"+total.toLocaleString('en-IN')+"). Please share the payment details 🙏";
+  return "Hi Ma'am, I want to buy the NEET study material for "+names.join(', ')+" (₹"+total.toLocaleString('en-IN')+"). Please share the payment details.";
 }
 var h='';
 SUB.forEach(function(s){
@@ -222,8 +222,8 @@ function upd(){
 }
 picks.addEventListener('change',upd); upd();
 
-document.getElementById('fullBtn').href=waURL("Hi Ma'am, I saw the study material page. I want to know about the full-year NEET Guidance program 🙏");
-document.getElementById('askBtn').href=waURL("Hi Ma'am, I want to buy NEET study material but I'm not sure which subject to start with. Can you help? 🙏");
+document.getElementById('fullBtn').href=waURL("Hi Ma'am, I saw the study material page. I want to know about the full-year NEET Guidance program.");
+document.getElementById('askBtn').href=waURL("Hi Ma'am, I want to buy NEET study material but I'm not sure which subject to start with. Can you help?");
 
 // page preview
 var lb=document.getElementById('lb');
