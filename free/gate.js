@@ -12,6 +12,7 @@
   function setPend(p){ try{ p ? sessionStorage.setItem(PEND, JSON.stringify(p)) : sessionStorage.removeItem(PEND); }catch(e){} }
   function getPend(){ try{ return JSON.parse(sessionStorage.getItem(PEND)||'null'); }catch(e){ return null; } }
 
+  function track(name, pdf, how){ try{ if(window.ngTrack) window.ngTrack(name, {pdf_name: pdf, how: how, page: location.pathname.replace(/^\/meenakshimaam/,'')}); }catch(e){} }
   function title(link){ return link.getAttribute('data-title') || link.textContent.replace(/\s+/g,' ').trim(); }
   function download(href){
     var a=document.createElement('a'); a.href=href; a.setAttribute('download','');
@@ -47,7 +48,7 @@
   bar.querySelector('.x').onclick=function(){ hideBar(); setPend(null); };
   bar.querySelector('.go').onclick=function(){
     var p=getPend(); hideBar(); setPend(null);
-    if(p){ download(p.href); toast('Downloading…'); }
+    if(p){ track('free_pdf_download', p.title, 'after WhatsApp'); download(p.href); toast('Downloading…'); }
   };
 
   function toast(t){
@@ -61,9 +62,9 @@
     if(!link) return;
     e.preventDefault();
     var href=link.getAttribute('href');
-    if(unlocked()){ hideBar(); setPend(null); download(href); toast('Downloading…'); return; }
+    if(unlocked()){ hideBar(); setPend(null); track('free_pdf_download', title(link), 'direct'); download(href); toast('Downloading…'); return; }
     var p={href:href, title:title(link)};
-    unlock(); setPend(p); markWho();
+    track('free_pdf_whatsapp', p.title, 'first tap'); unlock(); setPend(p); markWho();
     var url=waURL(p.title);
     var w=null; try{ w=window.open(url,'_blank'); }catch(err){}
     if(w){ try{ w.opener=null; }catch(err){} showBar(p); }
