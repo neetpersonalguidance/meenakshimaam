@@ -41,7 +41,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque";letter-spacing:-.02em}
 .chips span{background:#FFF7D6;border:1.5px solid #111;border-radius:10px;padding:5px 11px;font-size:14px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding:24px 20px 10px;max-width:1100px;margin:0 auto}
 .card{background:#fff;border:2px solid #111;border-radius:20px;box-shadow:6px 6px 0 #111;overflow:hidden;display:flex;flex-direction:column;--sc:#3B82F6}
-.card .im{background:color-mix(in srgb,var(--sc) 14%,#fff);border-bottom:2px solid #111;padding:14px;aspect-ratio:944/575;display:grid;place-items:center}
+.card .im{background:radial-gradient(ellipse at 50% 35%,#fff 0%,color-mix(in srgb,var(--sc) 16%,#fff) 75%);border-bottom:2px solid #111;padding:12px 8px 6px;aspect-ratio:944/575;display:grid;place-items:center}
 .card .im img{max-height:100%;object-fit:contain}
 .card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -232,16 +232,16 @@ var NUM='919606253579', PRICE=490;
 function waURL(t){ return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(t); }
 // What each subject includes (same figures as the "What you get in each subject" section on the home page).
 var SUB=[
- {k:'phy',n:'Physics',e:'⚛️',c:'#3B82F6',sub:'Class 11 + 12 · 28 NCERT chapters',img:'../img/mat/bundle-phy.webp',
+ {k:'phy',n:'Physics',e:'⚛️',c:'#3B82F6',sub:'Class 11 + 12 · 28 NCERT chapters',img:'../img/mat/cover-phy.webp',
   items:[['📸','Photo Notes','188 pages · 209+ NCERT figures'],['📖','Story Notes','205 pages · 28 chapters'],['🧠','Mind Maps','105 pages · formula tables'],['📝','Question Bank','2,800 MCQs · 231 PYQ-tagged'],['📅','Years & Data Sheet','1 page']],
   pv:[['pv-phy_photo_2','Photo Notes · Laws of Motion'],['pv-phy_mm_2','Mind Maps · Motion in a Plane'],['pv-phy_qb_2','Question Bank · Units & Measurement']]},
- {k:'chem',n:'Chemistry',e:'🧪',c:'#F97316',sub:'Class 11 + 12 · 19 NCERT chapters',img:'../img/mat/bundle-chem.webp',
+ {k:'chem',n:'Chemistry',e:'🧪',c:'#F97316',sub:'Class 11 + 12 · 19 NCERT chapters',img:'../img/mat/cover-chem.webp',
   items:[['📸','Photo Notes','141 pages · 128+ NCERT figures'],['📖','Story Notes','120 pages · 19 chapters'],['🧠','Mind Maps','119 pages · reactions & formulas'],['📝','Question Bank','1,900 MCQs · 164 PYQ-tagged'],['📅','Years & Data Sheet','2 pages']],
   pv:[['pv-chem_photo_2','Photo Notes · Structure of Atom'],['pv-chem_mm_2','Mind Maps · Basic Concepts'],['pv-chem_qb_2','Question Bank · Significant figures']]},
- {k:'bot',n:'Botany',e:'🌿',c:'#22A35A',sub:'Class 11 + 12 · all NEET Botany chapters',img:'../img/mat/bundle-bot.webp',
+ {k:'bot',n:'Botany',e:'🌿',c:'#22A35A',sub:'Class 11 + 12 · all NEET Botany chapters',img:'../img/mat/cover-bot.webp',
   items:[['📸','Photo Notes','162 pages · 125+ NCERT figures'],['📖','Story Notes','chapter-wise'],['🧠','Mind Maps','117 pages · 22 chapters'],['📝','Question Bank','1,700 MCQs · 258 PYQ-tagged'],['✍️','Line-by-line NCERT','224 pages · 4,004 lines'],['📅','Years & Data Sheet','2 pages']],
   pv:[['pv-bot_photo_2','Photo Notes · Stem and leaf'],['pv-bot_mm_2','Mind Maps · The Living World'],['pv-bot_lbl_2','Line-by-line NCERT · The Living World']]},
- {k:'zoo',n:'Zoology',e:'🫀',c:'#E11D48',sub:'Class 11 + 12 · 15 NCERT chapters',img:'../img/mat/bundle-zoo.webp',
+ {k:'zoo',n:'Zoology',e:'🫀',c:'#E11D48',sub:'Class 11 + 12 · 15 NCERT chapters',img:'../img/mat/cover-zoo.webp',
   items:[['📸','Photo Notes','155 pages · 118+ NCERT figures'],['📖','Story Notes','chapter-wise'],['🧠','Mind Maps','69 pages · 15 chapters'],['📝','Question Bank','1,500 MCQs · 159 PYQ-tagged'],['✍️','Line-by-line NCERT','172 pages · 3,025 lines'],['📅','Years & Data Sheet','16 key years']],
   pv:[['pv-zoo_photo_2','Photo Notes · Animal Kingdom'],['pv-zoo_mm_2','Mind Maps · Animal Kingdom'],['pv-zoo_lbl_2','Line-by-line NCERT · Animal Kingdom']]}
 ];
