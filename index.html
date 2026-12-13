@@ -94,39 +94,44 @@ section{padding:90px 0;position:relative}
 .plan b small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;margin-left:2px;opacity:.85}
 .plan .pd{font-size:13px;line-height:1.3;opacity:.9}
 /* big full program card */
-.plan.full{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#3a2f08 0%,#141310 55%,#0c0c0b 100%);color:#fff;padding:0 0 16px;gap:0;box-shadow:0 7px 0 var(--shc);border-color:#111}
-.plan.full:hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--shc)}
-.plan.full:active{transform:translateY(4px);box-shadow:0 3px 0 var(--shc)}
-.pf-art{position:relative;display:block;aspect-ratio:1400/690;margin:10px 6px 0}
-.pf-art img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));transition:transform .35s ease}
-.plan.full:hover .pf-art img{transform:scale(1.03) translateY(-2px)}
-.pf-tag{align-self:flex-start;margin:2px 0 8px;background:var(--y);color:#111;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:2px solid #111}
-.pf-body{display:flex;flex-direction:column;gap:2px;padding:0 16px}
-.pf-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plan.full{position:relative;overflow:hidden;background:#111;color:#fff;padding:16px 16px 16px;gap:12px;border-color:#111;box-shadow:0 6px 0 var(--y-d)}
+.plan.full:before{content:"";position:absolute;right:-60px;top:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.28),rgba(245,197,24,0) 68%);pointer-events:none}
+.plan.full:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--y-d)}
+.plan.full:active{transform:translateY(4px);box-shadow:0 2px 0 var(--y-d)}
+.pf-top{position:relative;display:grid;grid-template-columns:1fr minmax(0,46%);gap:10px;align-items:center}
+.pf-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .plan.full .pt{color:var(--y);opacity:1}
-.plan.full b{color:var(--y);font-size:38px}
-.pf-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin:8px 0 12px;padding:0;font-size:13.5px;line-height:1.3;color:#eee}
-.pf-list li{display:flex;gap:6px;align-items:flex-start}
-.pf-list li i{font-style:normal;flex:none}
-.pf-list .nw{background:#E8432F;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:1px 5px;border-radius:5px;margin-left:4px;vertical-align:1px}
-.pf-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:#111;font-weight:800;font-size:16px;border:2.5px solid #111;border-radius:14px;padding:12px 14px;box-shadow:0 4px 0 #000}
-.pf-btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:pfShine 3.2s 1.2s infinite}
-@keyframes pfShine{0%{left:-60%}35%,100%{left:130%}}
-.pf-sub{text-align:center;font-size:12px;color:#bbb;margin-top:8px}
+.plan.full b{color:#fff;font-size:40px}
+.plan.full b small{color:#ccc}
+.pf-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14px;line-height:1.25;color:#e9e9e9}
+.pf-list li{display:flex;gap:7px;align-items:center}
+.pf-list li:before{content:"✓";color:var(--y);font-weight:800;flex:none}
+.pf-list .nw{background:#E8432F;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:2px 5px;border-radius:5px;margin-left:5px}
+.pf-art{display:block;margin:-4px -6px -4px 0}
+.pf-art img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.pf-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:#111;font-weight:800;font-size:16px;border-radius:12px;padding:13px 14px}
+.pf-btn>span{position:relative;z-index:1}
+.pf-btn:after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:pfShine 3.4s 1.5s infinite}
+@keyframes pfShine{0%{left:-60%}30%,100%{left:130%}}
+[data-theme="dark"] .plan.full{border-color:#3d3a2e}
 /* small notes-only row */
-.plan.notes{flex-direction:row;align-items:center;gap:12px;background:var(--y);color:#111;padding:10px 14px}
-.plan.notes .pn-l{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.plan.notes{flex-direction:row;align-items:center;gap:12px;background:var(--y);color:#111;padding:10px 12px 10px 16px}
+.plan.notes .pn-l{display:flex;flex-direction:column;gap:0;min-width:0;flex:1}
+.plan.notes .pt{font-size:11.5px}
 .plan.notes b{font-size:24px}
-.plan.notes .pg{flex:none;font-weight:700;font-size:14px;white-space:nowrap;background:#111;color:var(--y);border-radius:10px;padding:8px 11px}
+.plan.notes .pd{font-size:12.5px}
+.plan.notes .pg{flex:none;font-weight:700;font-size:14px;white-space:nowrap;background:#111;color:var(--y);border-radius:10px;padding:9px 12px}
 @media(max-width:600px){
   .hero{padding-top:20px;padding-bottom:40px}
   .hero h1{margin:14px 0 16px}
   .lead{font-size:16px}
   .hero-cta{margin:20px 0 22px}
+  .plan.full{padding:14px 14px 14px}
   .plan.full b{font-size:34px}
-  .pf-list{font-size:12.5px}
+  .pf-list{font-size:13px;gap:4px}
+  .pf-btn{font-size:15px;padding:12px}
 }
-@media(max-width:380px){.pf-list{grid-template-columns:1fr}.plan.notes b{font-size:21px}.plan.notes .pd{font-size:12px}.plan.notes .pg{font-size:12.5px;padding:7px 9px}}
+@media(max-width:370px){.pf-top{grid-template-columns:1fr minmax(0,40%)}.pf-list{font-size:12px}.plan.full b{font-size:30px}.plan.notes b{font-size:21px}.plan.notes .pg{font-size:12.5px;padding:8px 9px}}
 .proof{display:flex;align-items:center;gap:14px}
 .proof .av{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--bd);background:var(--y);overflow:hidden;flex:none}
 .proof .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
@@ -866,19 +871,20 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
       <h1>NEET prep,<br><span class="ul">made personal.<svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M5 22 C 90 6, 200 4, 395 16"/></svg></span><br><span class="blk">Till exam day.</span></h1>
       <div class="plans">
         <a class="plan full" href="#price" data-bv="program" data-nohint="1" aria-label="Full program, ₹9,000 a year: see everything you get">
-          <span class="pf-art"><img src="img/mat/cover-program.webp" alt="" width="1400" height="690"></span>
-          <span class="pf-body">
-            <span class="pf-tag">★ Everything included</span>
-            <span class="pf-row"><span class="pt">Full program · till NEET day</span><b>₹9,000<small>/year</small></b></span>
-            <ul class="pf-list">
-              <li><i>🎬</i><span>Video lectures<span class="nw">NEW</span></span></li>
-              <li><i>📞</i><span>1:1 calls with Ma'am</span></li>
-              <li><i>📚</i><span>Notes for all 4 subjects</span></li>
-              <li><i>👨‍👩‍👧</i><span>Weekly parent updates</span></li>
-            </ul>
-            <span class="pf-btn">See everything you get →</span>
-            <span class="pf-sub">Swipe through all 10, then join Ma'am on WhatsApp</span>
+          <span class="pf-top">
+            <span class="pf-txt">
+              <span class="pt">Full program</span>
+              <b>₹9,000<small>/year</small></b>
+              <ul class="pf-list">
+                <li><span>Video lectures<span class="nw">NEW</span></span></li>
+                <li>1:1 calls with Ma'am</li>
+                <li>Notes, all 4 subjects</li>
+                <li>Weekly parent updates</li>
+              </ul>
+            </span>
+            <span class="pf-art"><img src="img/mat/program-stack.webp" alt="" width="747" height="566"></span>
           </span>
+          <span class="pf-btn"><span>See everything you get →</span></span>
         </a>
         <a class="plan notes" href="materials/">
           <span class="pn-l"><span class="pt">Only need notes?</span><b>₹490<small>/subject</small></b><span class="pd">Physics, Chemistry, Botany or Zoology</span></span>
