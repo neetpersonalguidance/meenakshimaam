@@ -799,6 +799,7 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.chip{opacity:0}}
 </style>
 <script src="ga.js" defer></script>
+<script src="bookview.js" defer></script>
 </head>
 <body>
 
@@ -917,7 +918,7 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
     </div>
 
     <div class="lib-hero rv">
-      <div class="lib-img"><img src="img/mat/cover-all.webp" alt="Photo Notes, Mind Maps and Question Bank books for Physics, Chemistry, Botany and Zoology" loading="lazy" width="1400" height="690"></div>
+      <div class="lib-img" data-bv="all" role="button" tabindex="0" aria-label="See every book cover"><img src="img/mat/cover-all.webp" alt="Photo Notes, Mind Maps and Question Bank books for Physics, Chemistry, Botany and Zoology" loading="lazy" width="1400" height="690"></div>
       <div class="lib-stats">
         <div><b data-count="7900">7,900</b><span>NEET-pattern MCQs with answer keys</span></div>
         <div><b data-count="812">812</b><span>questions tagged with real NEET PYQs (2016–2026)</span></div>
@@ -1529,15 +1530,27 @@ var SUB={
          ['📅','Years & Data Sheet',['16 key years'],'From Homo erectus in Java to the first gene therapy: every year NEET asks.']],
   pv:[['pv-zoo_photo_2','Photo Notes · Animal Kingdom'],['pv-zoo_mm_2','Mind Maps · Animal Kingdom'],['pv-zoo_story_1','Story Notes · Animal Kingdom'],['pv-zoo_lbl_2','Line-by-line NCERT · Animal Kingdom'],['pv-zoo_years_1','Years & Data Sheet']]}
 };
+// tap a book picture to see every cover in the book viewer
+var BVN={phy:'Physics',chem:'Chemistry',bot:'Botany',zoo:'Zoology'};
+function bvOpen(n){
+  if(!window.BookView) return; var k=n.dataset.bv;
+  var cta=function(it){var sk=BVN[it.s]?it.s:'phy';return {text:'Get the '+BVN[sk]+' books for ₹490',href:'materials/#'+sk,y:1};};
+  if(k==='all') BookView.open('all',0,{title:'All study material',tabs:1,cta:cta});
+  else BookView.open(k,0,{title:BVN[k]+' study material',cta:cta});
+}
+document.addEventListener('click',function(e){ var n=e.target.closest('[data-bv]'); if(n) bvOpen(n); });
+document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-bv]')){ e.preventDefault(); bvOpen(e.target); } });
+function bvHints(){ if(window.BookView) document.querySelectorAll('[data-bv]').forEach(function(n){ BookView.hint(n,'Tap to see the books'); }); }
+window.addEventListener('load',bvHints);
 var spanel=document.getElementById('spanel'), curPv=[], curI=0;
 function showSub(k){
   var d=SUB[k]; spanel.style.setProperty('--sc',d.c);
-  spanel.innerHTML='<div class="sp-top"><div class="sp-img"><img src="'+d.img+'" alt="'+d.n+' study material bundle" loading="lazy"></div>'+
+  spanel.innerHTML='<div class="sp-top"><div class="sp-img" data-bv="'+k+'" role="button" tabindex="0" aria-label="See all '+d.n+' book covers"><img src="'+d.img+'" alt="'+d.n+' study material bundle" loading="lazy"></div>'+
    '<div class="sp-list"><h4>'+d.n+' bundle<small>'+d.sub+'</small></h4>'+
    d.items.map(function(it){return '<div class="sp-item"><i>'+it[0]+'</i><div><b>'+it[1]+'</b><div class="nums">'+it[2].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><p>'+it[3]+'</p></div></div>';}).join('')+
    '</div></div><div class="peek"><div class="peek-h"><b>👀 Peek inside the '+d.n+' books</b><small>Tap a page to preview</small></div><div class="peek-row">'+
    d.pv.map(function(p,i){return '<button class="pk" data-i="'+i+'"><img src="img/mat/'+p[0]+'.webp" alt="'+p[1]+'" loading="lazy"><span>'+p[1]+'</span></button>';}).join('')+'</div></div>';
-  curPv=d.pv;
+  curPv=d.pv; bvHints();
   spanel.querySelectorAll('.pk').forEach(function(b){ b.onclick=function(){ openLb(+b.dataset.i); }; });
 }
 document.querySelectorAll('.stab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.stab').forEach(function(x){x.classList.remove('on');}); t.classList.add('on'); showSub(t.dataset.s); }; });

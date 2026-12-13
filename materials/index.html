@@ -120,6 +120,7 @@ footer{text-align:center;font-size:13px;color:#666;padding:0 20px 30px}
 @media (max-width:640px){.qbp .box{grid-template-columns:1fr}.qbp .cov{padding:14px 8px 6px}.qbp .vis{border-right:0;border-bottom:2px solid #111;order:3}.qbp .bd{order:2}.cmp{grid-template-columns:1fr}.multi{flex-direction:column;align-items:stretch}.tot{justify-content:space-between}}
 </style>
 <script src="../ga.js" defer></script>
+<script src="../bookview.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.7-.3Z"/></symbol></svg>
@@ -141,7 +142,7 @@ footer{text-align:center;font-size:13px;color:#666;padding:0 20px 30px}
 
 <section class="qbp" id="qbpack">
   <div class="box">
-    <div class="cov"><img src="../img/mat/qb-pack.webp" alt="Question Bank pack: Physics, Chemistry, Botany and Zoology Question Banks with the NEET PYQ Book 2018 to 2025" width="1600" height="695" loading="lazy"></div>
+    <div class="cov" data-bv="pack" role="button" tabindex="0" aria-label="See all Question Bank pack covers"><img src="../img/mat/qb-pack.webp" alt="Question Bank pack: Physics, Chemistry, Botany and Zoology Question Banks with the NEET PYQ Book 2018 to 2025" width="1600" height="695" loading="lazy"></div>
     <div class="vis">
       <div class="peek-l">👀 Tap to peek at real pages</div>
       <div class="peek" id="qbPeek">
@@ -251,7 +252,7 @@ function orderMsg(names){
 }
 var h='';
 SUB.forEach(function(s){
-  h+='<article class="card" id="'+s.k+'" style="--sc:'+s.c+'"><div class="im"><img src="'+s.img+'" alt="'+s.n+' study material books" loading="lazy"></div><div class="bd">'+
+  h+='<article class="card" id="'+s.k+'" style="--sc:'+s.c+'"><div class="im" data-bv="'+s.k+'" role="button" tabindex="0" aria-label="See all '+s.n+' book covers"><img src="'+s.img+'" alt="'+s.n+' study material books" loading="lazy"></div><div class="bd">'+
    '<div class="hd"><h3>'+s.e+' '+s.n+'<small>'+s.sub+'</small></h3><div class="price">₹490</div></div>'+
    '<ul>'+s.items.map(function(it){return '<li><i>'+it[0]+'</i><span><b>'+it[1]+'</b><em>'+it[2]+'</em></span></li>';}).join('')+'</ul>'+
    '<div class="peek-l">👀 Tap to peek at real pages</div><div class="peek">'+s.pv.map(function(p){return '<button data-src="../img/mat/'+p[0]+'.webp" data-cap="'+p[1]+'"><img src="../img/mat/'+p[0]+'.webp" alt="'+p[1]+'" loading="lazy"></button>';}).join('')+'</div>'+
@@ -276,6 +277,18 @@ picks.addEventListener('change',upd); upd();
 document.getElementById('qbBtn').href=waURL("Hi Ma'am, I want to buy the NEET study material: the Question Bank pack for all 4 subjects + the PYQ book (₹490). Please share the payment details.");
 document.getElementById('fullBtn').href=waURL("Hi Ma'am, I saw the study material page. I want to know about the full-year NEET Guidance program.");
 document.getElementById('askBtn').href=waURL("Hi Ma'am, I want to buy NEET study material but I'm not sure which subject to start with. Can you help?");
+
+// tap a cover to see every book in the viewer
+var QB_MSG="Hi Ma'am, I want to buy the NEET study material: the Question Bank pack for all 4 subjects + the PYQ book (₹490). Please share the payment details.";
+function bvOpen(n){
+  if(!window.BookView) return; var k=n.dataset.bv;
+  if(k==='pack'){ BookView.open('pack',0,{title:'Question Bank pack · ₹490',cta:function(){return {text:'Order the Question Bank pack on WhatsApp',href:waURL(QB_MSG),blank:1};}}); return; }
+  var s=SUB.filter(function(x){return x.k===k;})[0];
+  BookView.open(k,0,{title:s.n+' study material · ₹490',cta:function(){return {text:'Order '+s.n+' on WhatsApp · ₹490',href:waURL(orderMsg([s.n])),blank:1};}});
+}
+document.addEventListener('click',function(e){ var n=e.target.closest('[data-bv]'); if(n) bvOpen(n); });
+document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-bv]')){ e.preventDefault(); bvOpen(e.target); } });
+window.addEventListener('load',function(){ if(window.BookView) document.querySelectorAll('[data-bv]').forEach(function(n){ BookView.hint(n, n.dataset.bv==='pack'?'Tap to see all 5 books':'Tap to see the books'); }); });
 
 // page preview
 var lb=document.getElementById('lb');
