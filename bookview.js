@@ -2,7 +2,7 @@
 (function(){
 var BASE=(document.currentScript&&document.currentScript.src||'').replace(/bookview\.js.*$/,'');
 var IMG=BASE+'img/mat/books/';
-var SUBJ={phy:{n:'Physics',c:'#4F8BFF',e:'⚛️'},chem:{n:'Chemistry',c:'#FF8A3D',e:'🧪'},bot:{n:'Botany',c:'#34C46E',e:'🌿'},zoo:{n:'Zoology',c:'#FF4D6D',e:'🫀'},pyq:{n:'All subjects',c:'#F5C518',e:'📕'}};
+var SUBJ={phy:{n:'Physics',c:'#4F8BFF',e:'⚛️'},chem:{n:'Chemistry',c:'#FF8A3D',e:'🧪'},bot:{n:'Botany',c:'#34C46E',e:'🌿'},zoo:{n:'Zoology',c:'#FF4D6D',e:'🫀'},pyq:{n:'All subjects',c:'#F5C518',e:'📕'},prog:{n:'Full program',c:'#F5C518',e:'⭐'}};
 function B(s,f,t,d){return {s:s,src:IMG+f+'.webp',t:t,d:d};}
 var SETS={
  phy:[B('phy','phy-photo','Photo Notes','188 pages · 209+ NCERT figures, explained'),B('phy','phy-story','Story Notes','205 pages · all 28 chapters as stories'),B('phy','phy-mm','Mind Maps','105 pages · formula tables'),B('phy','phy-qb','Question Bank','2,800 MCQs · 231 PYQ-tagged · answer keys'),B('phy','phy-years','Years & Data Sheet','Every year to remember, on one page')],
@@ -12,6 +12,7 @@ var SETS={
  pack:[B('pyq','pack-pyq','NEET PYQ Book 2018–2025','Real NEET questions, year by year, in one book'),B('phy','pack-phy','Physics Question Bank','2,800 MCQs · 231 PYQ-tagged'),B('chem','pack-chem','Chemistry Question Bank','1,900 MCQs · 164 PYQ-tagged'),B('bot','pack-bot','Botany Question Bank','1,700 MCQs · 258 PYQ-tagged'),B('zoo','pack-zoo','Zoology Question Bank','1,500 MCQs · 159 PYQ-tagged')]
 };
 SETS.all=[].concat(SETS.phy,SETS.chem,SETS.bot,SETS.zoo);
+SETS.program=[B('prog','prog-video','Video Lectures','New: chapter-by-chapter chalkboard lectures, being added one by one'),B('prog','prog-calls','1:1 Calls with Ma\'am','Study guidance and moral support till NEET day'),B('prog','prog-plan','Full Syllabus Plan + Targets','Daily or weekly targets and test analysis'),B('prog','prog-parents','Weekly Parent Updates','Parents hear every week how the studies are going'),B('prog','prog-photo','Photo Notes · all 4 subjects','646 pages · 580+ NCERT figures, explained'),B('prog','prog-story','Story Notes · all 4 subjects','Every chapter as a story you remember'),B('prog','prog-mm','Mind Maps · all 4 subjects','410 pages · one chapter on one page'),B('prog','prog-qb','Question Bank · all 4 subjects','7,900 MCQs · 812 PYQ-tagged · answer keys'),B('prog','prog-lbl','Line-by-line NCERT','Botany + Zoology · 7,029 NCERT lines to fill in'),B('prog','prog-years','Years & Data Sheets','Every year and number to remember, for all 4 subjects')];
 
 var css=`
 .bv-hint{position:relative;cursor:zoom-in}
@@ -95,7 +96,7 @@ function place(){
  });
 }
 // card flick sound, made in the browser (no audio file)
-var AC=null,NB=null,tickAt=0;
+var AC=null,NB=null,tickAt=0,VOL=0.4;
 function sndOn(){try{return localStorage.getItem('bvSound')!=='0';}catch(_){return true;}}
 function ac(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C();}catch(_){return null;}}if(AC.state==='suspended')AC.resume();return AC;}
 function flick(when,vol){
@@ -104,10 +105,10 @@ function flick(when,vol){
  var t=a.currentTime+0.005+(when||0);
  var n=a.createBufferSource();n.buffer=NB;n.playbackRate.value=0.9+Math.random()*0.25;
  var bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=0.9;bp.frequency.setValueAtTime(3400,t);bp.frequency.exponentialRampToValueAtTime(1300,t+0.08);
- var g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.32*vol,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+0.1);
+ var g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.32*VOL*vol,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+0.1);
  n.connect(bp);bp.connect(g);g.connect(a.destination);n.start(t);n.stop(t+0.12);
  var o=a.createOscillator();o.type='triangle';o.frequency.setValueAtTime(560,t);o.frequency.exponentialRampToValueAtTime(170,t+0.05);
- var g2=a.createGain();g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.1*vol,t+0.004);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+ var g2=a.createGain();g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.1*VOL*vol,t+0.004);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
  o.connect(g2);g2.connect(a.destination);o.start(t);o.stop(t+0.07);
 }
 function riffle(k){k=Math.min(k,8);for(var j=0;j<k;j++)flick(j*0.045,j===k-1?1:0.65);}

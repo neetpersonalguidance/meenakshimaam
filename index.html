@@ -433,6 +433,10 @@ section{padding:90px 0;position:relative}
 .pr{padding:30px 34px}
 .pr ul{list-style:none;display:grid;gap:11px}
 .pr li{display:flex;gap:10px;font-size:15.5px}
+.pcov{grid-column:1/-1;display:block;background:radial-gradient(ellipse at 50% 30%,#3a3218 0%,#141414 70%);padding:22px 18px 6px;border-bottom:2.5px solid var(--bd);cursor:zoom-in}
+.pcov img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pcov:hover img{transform:translateY(-4px) scale(1.015)}
+.pcov .bv-chip{left:0;right:0;margin:0 auto;width:max-content;bottom:14px}
 .pr li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--y);border:2px solid var(--bd);display:grid;place-items:center;font-weight:800;font-size:12px}
 @media(max-width:760px){.price-card{grid-template-columns:1fr}}
 
@@ -799,7 +803,7 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.chip{opacity:0}}
 </style>
 <script src="ga.js" defer></script>
-<script src="bookview.js?v=2" defer></script>
+<script src="bookview.js?v=3" defer></script>
 </head>
 <body>
 
@@ -1242,10 +1246,12 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
     <span class="eyebrow dk rv">One simple plan</span>
     <h2 class="h2 rv">Everything inside. One price.</h2>
     <div class="price-card rv" style="text-align:left">
+      <div class="pcov" data-bv="program" role="button" tabindex="0" aria-label="See everything you get in the full program"><img src="img/mat/cover-program.webp" width="1400" height="690" loading="lazy" alt="Full program: video lectures, 1:1 calls with Ma'am, study plan, parent updates and all the study material"></div>
       <div class="pl"><span class="tg">FULL-YEAR PROGRAM</span><div class="amt">₹9,000<small> /year</small></div><p>Personal guidance till your NEET exam, plus all the study material.</p>
         <a class="btn btn-y wa-link" href="#" target="_blank" rel="noopener">Join on WhatsApp <span class="arr">→</span></a></div>
       <div class="pr"><ul>
         <li>1:1 guidance calls with Ma'am till NEET day</li>
+        <li>Video lectures, being added chapter by chapter</li>
         <li>Moral support + study guidance whenever needed</li>
         <li>Photo Notes + Story Notes for all 4 subjects</li>
         <li>Mind Maps (410 pages) + Years &amp; Data sheets</li>
@@ -1536,11 +1542,12 @@ function bvOpen(n){
   if(!window.BookView) return; var k=n.dataset.bv;
   var cta=function(it){var sk=BVN[it.s]?it.s:'phy';return {text:'Get the '+BVN[sk]+' books for ₹490',href:'materials/#'+sk,y:1};};
   if(k==='all') BookView.open('all',0,{title:'All study material',tabs:1,cta:cta});
+  else if(k==='program') BookView.open('program',0,{title:'Full program · ₹9,000/year',cta:function(){return {text:'Join the full program on WhatsApp',href:'https://wa.me/919606253579?text='+encodeURIComponent("Hi Ma'am, I saw everything in the full program on the website. I want to join the full-year NEET Guidance program (₹9,000)."),y:1,blank:1};}});
   else BookView.open(k,0,{title:BVN[k]+' study material',cta:cta});
 }
 document.addEventListener('click',function(e){ var n=e.target.closest('[data-bv]'); if(n) bvOpen(n); });
 document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-bv]')){ e.preventDefault(); bvOpen(e.target); } });
-function bvHints(){ if(window.BookView) document.querySelectorAll('[data-bv]').forEach(function(n){ BookView.hint(n,'Tap to see the books'); }); }
+function bvHints(){ if(window.BookView) document.querySelectorAll('[data-bv]').forEach(function(n){ BookView.hint(n,n.dataset.bv==='program'?'Tap to see everything you get':'Tap to see the books'); }); }
 window.addEventListener('load',bvHints);
 var spanel=document.getElementById('spanel'), curPv=[], curI=0;
 function showSub(k){
