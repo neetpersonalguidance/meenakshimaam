@@ -803,7 +803,7 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.chip{opacity:0}}
 </style>
 <script src="ga.js" defer></script>
-<script src="bookview.js?v=3" defer></script>
+<script src="bookview.js?v=4" defer></script>
 </head>
 <body>
 
@@ -845,11 +845,11 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
       <span class="pill"><b>7 YEARS</b> of guiding NEET aspirants</span>
       <h1>NEET prep,<br><span class="ul">made personal.<svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M5 22 C 90 6, 200 4, 395 16"/></svg></span><br><span class="blk">Till exam day.</span></h1>
       <div class="plans">
-        <a class="plan full wa-link" href="#" target="_blank" rel="noopener">
+        <a class="plan full" href="#price" data-bv="program" data-nohint="1" aria-label="Full program, ₹9,000 a year: see everything you get">
           <span class="pt">Full program</span>
           <b>₹9,000<small>/year</small></b>
           <span class="pd">1:1 calls with Ma'am + notes for all 4 subjects</span>
-          <span class="pg">Join on WhatsApp →</span>
+          <span class="pg">See what you get →</span>
         </a>
         <a class="plan notes" href="materials/">
           <span class="pt">Notes only</span>
@@ -1545,9 +1545,9 @@ function bvOpen(n){
   else if(k==='program') BookView.open('program',0,{title:'Full program · ₹9,000/year',cta:function(){return {text:'Join the full program on WhatsApp',href:'https://wa.me/919606253579?text='+encodeURIComponent("Hi Ma'am, I saw everything in the full program on the website. I want to join the full-year NEET Guidance program (₹9,000)."),y:1,blank:1};}});
   else BookView.open(k,0,{title:BVN[k]+' study material',cta:cta});
 }
-document.addEventListener('click',function(e){ var n=e.target.closest('[data-bv]'); if(n) bvOpen(n); });
+document.addEventListener('click',function(e){ var n=e.target.closest('[data-bv]'); if(n){ if(n.tagName==='A'&&window.BookView) e.preventDefault(); bvOpen(n); } });
 document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-bv]')){ e.preventDefault(); bvOpen(e.target); } });
-function bvHints(){ if(window.BookView) document.querySelectorAll('[data-bv]').forEach(function(n){ BookView.hint(n,n.dataset.bv==='program'?'Tap to see everything you get':'Tap to see the books'); }); }
+function bvHints(){ if(window.BookView) document.querySelectorAll('[data-bv]:not([data-nohint])').forEach(function(n){ BookView.hint(n,n.dataset.bv==='program'?'Tap to see everything you get':'Tap to see the books'); }); }
 window.addEventListener('load',bvHints);
 var spanel=document.getElementById('spanel'), curPv=[], curI=0;
 function showSub(k){

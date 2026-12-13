@@ -3,7 +3,7 @@
 var BASE=(document.currentScript&&document.currentScript.src||'').replace(/bookview\.js.*$/,'');
 var IMG=BASE+'img/mat/books/';
 var SUBJ={phy:{n:'Physics',c:'#4F8BFF',e:'⚛️'},chem:{n:'Chemistry',c:'#FF8A3D',e:'🧪'},bot:{n:'Botany',c:'#34C46E',e:'🌿'},zoo:{n:'Zoology',c:'#FF4D6D',e:'🫀'},pyq:{n:'All subjects',c:'#F5C518',e:'📕'},prog:{n:'Full program',c:'#F5C518',e:'⭐'}};
-function B(s,f,t,d){return {s:s,src:IMG+f+'.webp',t:t,d:d};}
+function B(s,f,t,d,card){return {s:s,src:IMG+f+'.webp',t:t,d:d,card:card};}
 var SETS={
  phy:[B('phy','phy-photo','Photo Notes','188 pages · 209+ NCERT figures, explained'),B('phy','phy-story','Story Notes','205 pages · all 28 chapters as stories'),B('phy','phy-mm','Mind Maps','105 pages · formula tables'),B('phy','phy-qb','Question Bank','2,800 MCQs · 231 PYQ-tagged · answer keys'),B('phy','phy-years','Years & Data Sheet','Every year to remember, on one page')],
  chem:[B('chem','chem-photo','Photo Notes','141 pages · 128+ NCERT figures, explained'),B('chem','chem-story','Story Notes','120 pages · all 19 chapters as stories'),B('chem','chem-mm','Mind Maps','119 pages · reactions and formulas'),B('chem','chem-qb','Question Bank','1,900 MCQs · 164 PYQ-tagged · answer keys'),B('chem','chem-years','Years & Data Sheet','Every year to remember, on 2 pages')],
@@ -12,7 +12,7 @@ var SETS={
  pack:[B('pyq','pack-pyq','NEET PYQ Book 2018–2025','Real NEET questions, year by year, in one book'),B('phy','pack-phy','Physics Question Bank','2,800 MCQs · 231 PYQ-tagged'),B('chem','pack-chem','Chemistry Question Bank','1,900 MCQs · 164 PYQ-tagged'),B('bot','pack-bot','Botany Question Bank','1,700 MCQs · 258 PYQ-tagged'),B('zoo','pack-zoo','Zoology Question Bank','1,500 MCQs · 159 PYQ-tagged')]
 };
 SETS.all=[].concat(SETS.phy,SETS.chem,SETS.bot,SETS.zoo);
-SETS.program=[B('prog','prog-video','Video Lectures','New: chapter-by-chapter chalkboard lectures, being added one by one'),B('prog','prog-calls','1:1 Calls with Ma\'am','Study guidance and moral support till NEET day'),B('prog','prog-plan','Full Syllabus Plan + Targets','Daily or weekly targets and test analysis'),B('prog','prog-parents','Weekly Parent Updates','Parents hear every week how the studies are going'),B('prog','prog-photo','Photo Notes · all 4 subjects','646 pages · 580+ NCERT figures, explained'),B('prog','prog-story','Story Notes · all 4 subjects','Every chapter as a story you remember'),B('prog','prog-mm','Mind Maps · all 4 subjects','410 pages · one chapter on one page'),B('prog','prog-qb','Question Bank · all 4 subjects','7,900 MCQs · 812 PYQ-tagged · answer keys'),B('prog','prog-lbl','Line-by-line NCERT','Botany + Zoology · 7,029 NCERT lines to fill in'),B('prog','prog-years','Years & Data Sheets','Every year and number to remember, for all 4 subjects')];
+SETS.program=[B('prog','prog-video','Video Lectures','New: chapter-by-chapter chalkboard lectures, being added one by one'),B('prog','prog-calls','1:1 Calls with Ma\'am','Study guidance and moral support till NEET day',1),B('prog','prog-plan','Full Syllabus Plan + Targets','Daily or weekly targets and test analysis',1),B('prog','prog-parents','Weekly Parent Updates','Parents hear every week how the studies are going',1),B('prog','prog-photo','Photo Notes · all 4 subjects','646 pages · 580+ NCERT figures, explained'),B('prog','prog-story','Story Notes · all 4 subjects','Every chapter as a story you remember'),B('prog','prog-mm','Mind Maps · all 4 subjects','410 pages · one chapter on one page'),B('prog','prog-qb','Question Bank · all 4 subjects','7,900 MCQs · 812 PYQ-tagged · answer keys'),B('prog','prog-lbl','Line-by-line NCERT','Botany + Zoology · 7,029 NCERT lines to fill in'),B('prog','prog-years','Years & Data Sheets','Every year and number to remember, for all 4 subjects')];
 
 var css=`
 .bv-hint{position:relative;cursor:zoom-in}
@@ -48,6 +48,7 @@ var css=`
 .bv-s.act .bv-in{animation:bvFloat 4.5s ease-in-out infinite}
 @keyframes bvFloat{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 8px))}}
 .bv-bk{position:relative;border-radius:8px 12px 12px 8px;overflow:hidden;box-shadow:0 30px 60px -18px rgba(0,0,0,.8),0 12px 24px rgba(0,0,0,.4);background:#222}
+.bv-bk.bv-card{border-radius:5.4%/3.9%;background:#FFFDF5}
 .bv-bk img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .bv-bk::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
 .bv-s.act.shine .bv-bk::after{animation:bvShine 1.1s ease .15s}
@@ -145,7 +146,7 @@ function open(key,start,o){
   '<div class="bv-stage"><div class="bv-glow"></div><div class="bv-floor"></div></div><div class="bv-cap" aria-live="polite"></div>'+
   '<div class="bv-bot"><div class="bv-nav"><button class="bv-ar bv-p" aria-label="Previous book">‹</button><div class="bv-dots"'+(items.length>8?' style="display:none"':'')+'>'+items.map(function(x,i){return '<button class="bv-dot" aria-label="Book '+(i+1)+'"></button>';}).join('')+'</div><button class="bv-ar bv-n" aria-label="Next book">›</button></div><a class="bv-cta" style="display:none"></a></div>';
  stage=el.querySelector('.bv-stage');
- slides=items.map(function(it,i){var s=document.createElement('div');s.className='bv-s enter';s.innerHTML='<div class="bv-in"><div class="bv-bk" style="aspect-ratio:'+(/pyq/.test(it.src)?'744/1000':'5/7')+'"><img alt="'+SUBJ[it.s].n+' '+it.t+' cover" data-src="'+it.src+'" draggable="false"></div></div>';stage.appendChild(s);return s;});
+ slides=items.map(function(it,i){var s=document.createElement('div');s.className='bv-s enter';s.innerHTML='<div class="bv-in"><div class="bv-bk'+(it.card?' bv-card':'')+'" style="aspect-ratio:'+(/pyq/.test(it.src)?'744/1000':'5/7')+'"><img alt="'+SUBJ[it.s].n+' '+it.t+' cover" data-src="'+it.src+'" draggable="false"></div></div>';stage.appendChild(s);return s;});
  document.body.appendChild(el);document.documentElement.style.overflow='hidden';
  size();setCur(start||0);
  requestAnimationFrame(function(){el.classList.add('on');slides.forEach(function(s,i){var a=Math.abs(i-cur);setTimeout(function(){s.classList.remove('enter');},80+a*90);});});
