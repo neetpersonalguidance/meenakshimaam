@@ -55,7 +55,8 @@ section{padding:90px 0;position:relative}
 .freebar b{background:#F5C518;color:#111;border-radius:6px;padding:1px 8px;margin-left:6px}
 .freebar a{color:inherit;text-decoration:none}
 .freebar .fb-sep{opacity:.5;margin:0 8px}
-@media (max-width:520px){.freebar .fb-sep,.freebar .fb-pdf{display:none}}
+.freebar b{white-space:nowrap}
+@media (max-width:520px){.freebar{font-size:13.5px;padding:9px 10px}.freebar .fb-sep,.freebar .fb-pdf,.freebar .fb-l{display:none}}
 .freebar:hover{color:#FFE58A}
 .menu a.free-nav{color:var(--fg)}
 .menu a.free-nav span{background:var(--y);color:#111;border:1.5px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;margin-left:4px}
@@ -210,6 +211,7 @@ section{padding:90px 0;position:relative}
 .stat.s-w{background:var(--card)}
 .stat.s-l{background:var(--soft)}
 @media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.stat b{font-size:36px}}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:16px 13px;min-width:0}.stat b{font-size:clamp(26px,8.6vw,34px);overflow-wrap:anywhere}}
 
 /* NOTES coverflow */
 .notes{background:var(--card)}
@@ -368,7 +370,7 @@ section{padding:90px 0;position:relative}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{50%{transform:translateY(-4px);opacity:.4}}
 .ph-cap{text-align:center;color:#aaa;font-size:13px;margin-top:14px;font-family:Caveat,cursive;font-size:22px;color:var(--y)}
-@media(max-width:900px){.book-grid{grid-template-columns:1fr}.form .row{grid-template-columns:1fr}}
+@media(max-width:900px){.book-grid{grid-template-columns:minmax(0,1fr)}.book-grid>*{min-width:0}.form .row{grid-template-columns:1fr}}
 
 /* REVIEWS */
 .tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
@@ -559,7 +561,7 @@ input,select{-webkit-appearance:none;appearance:none}
   .stage{max-width:640px;margin-left:auto;margin-right:auto;width:100%;height:440px}
   .hero{padding-top:48px}
   .hero-grid > div:first-child{max-width:680px}
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pgrid{grid-template-columns:1fr 1fr}
   .rgrid,.chats{grid-template-columns:repeat(2,1fr)}
   .rgrid .rc:nth-child(3),.chats .mini-phone:nth-child(3){grid-column:1 / -1;max-width:480px;justify-self:center;width:100%}
@@ -700,7 +702,8 @@ input,select{-webkit-appearance:none;appearance:none}
 .bars i:after{content:attr(data-l);position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font-size:10.5px;font-weight:700;white-space:nowrap;font-style:normal}
 .bars{padding-bottom:16px;height:86px}
 @keyframes grow{from{transform:scaleY(0)}}
-@media(max-width:900px){.res-strip{grid-template-columns:1fr 1fr}.rs.big{grid-column:1/-1}}
+@media(max-width:900px){.res-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.rs.big,.rs.l{grid-column:1/-1}}
+@media(max-width:420px){.res-strip{gap:12px}.rs{padding:14px 13px 13px;min-width:0}.rs b{font-size:clamp(22px,7.4vw,30px);overflow-wrap:anywhere}.rs b span{font-size:14px}.rs.top b{font-size:48px}}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;align-items:start}
 .shots.masonry{display:block;columns:3 260px;column-gap:18px}
 @media(max-width:560px){.shots{grid-template-columns:1fr 1fr;gap:12px}.shots.masonry{columns:2;column-gap:12px}.shot img{max-height:300px}.shot span{font-size:11px;padding:5px 7px;left:6px;right:6px;bottom:6px}.next-story{font-size:22px}}
@@ -829,7 +832,9 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.chip{opacity:0}}
-</style>
+
+@media(max-width:350px){.nav .wrap{gap:6px}.nav .brand{font-size:15px;gap:6px}.nav .brand small{display:none}.nav .theme-btn{width:34px;height:34px;min-width:34px}.nav .nav-r{gap:5px}.nav .nav-r .btn{padding:8px 9px;font-size:12.5px}}
+@media(max-width:360px){[class*="-grid"]>*,.stats>*,.res-strip>*{min-width:0}.h2{font-size:clamp(26px,8.6vw,34px);overflow-wrap:break-word}.h2 .mark{white-space:normal}}</style>
 <script src="ga.js" defer></script>
 <script src="bookview.js?v=5" defer></script>
 </head>
@@ -840,7 +845,7 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
 </svg>
 
 <!-- ================= NAV ================= -->
-<div class="freebar"><a href="tests/">📝 NEW: Free NEET PYQ Test Series <b>Take a test →</b></a><span class="fb-sep">·</span><a href="free/" class="fb-pdf">🎁 Free PDFs</a></div>
+<div class="freebar"><a href="tests/">📝 <span class="fb-l">NEW: </span>Free NEET PYQ Tests <b>Start →</b></a><span class="fb-sep">·</span><a href="free/" class="fb-pdf">🎁 Free PDFs</a></div>
 <nav class="nav">
   <div class="wrap">
     <a href="#top" class="brand"><span class="bm">🧬</span><span>NEET Guidance<small>by Meenakshi Ma'am</small></span></a>

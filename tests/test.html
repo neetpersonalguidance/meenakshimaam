@@ -6,17 +6,21 @@
 <title>NEET PYQ Test | NEET Guidance by Meenakshi Ma'am</title>
 <meta name="description" content="Free NEET PYQ test: 45 real previous-year questions, timer, NEET marking and a chapter-wise scorecard.">
 <meta name="theme-color" content="#F5C518">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--y:#F5C518;--yl:#FFF7D6;--ink:#111;--bg:#FBFAF6;--g:#1E9E5A;--r:#D93838;--p:#7A4CE0;--mut:#666}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:only light}
+html,body{margin:0;overflow-x:hidden}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
-button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{touch-action:manipulation}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 .h{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.01em}
+a.btn{color:var(--ink)}a.btn.g{color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:800;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;background:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .btn.y{background:var(--y)}.btn.k{background:var(--ink);color:var(--y)}.btn.g{background:#25D366;color:#fff}
@@ -56,13 +60,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .timer.low{background:var(--r);color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .prog{height:6px;background:rgba(0,0,0,.12)}.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
-.qwrap{padding:16px 0 120px}
+.qwrap{padding-top:16px;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
 .qno{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px}
 .tag{font-size:12px;font-weight:800;border:1.5px solid var(--ink);border-radius:8px;padding:2px 8px;background:var(--yl);white-space:nowrap}
 .qcard{padding:18px}
-.qtext{font-size:17px;font-weight:600;margin:0 0 14px}
-.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px;margin:0 0 10px;font-size:15.5px;transition:background .12s}
+.qtext{font-size:17px;font-weight:600;margin:0 0 14px;overflow-wrap:anywhere}
+.opt{-webkit-user-select:none;user-select:none;display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px;margin:0 0 10px;font-size:15.5px;transition:background .12s}
+.opt span{min-width:0;overflow-wrap:anywhere}
 .opt b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:14px;background:#fff}
 .opt.sel{background:var(--yl);box-shadow:3px 3px 0 var(--ink)}
 .opt.sel b{background:var(--ink);color:var(--y)}
@@ -71,6 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .actions .btn{padding:11px 10px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
 .ic{width:46px}
 .mark.on{background:var(--p);color:#fff}
+.ms{display:none}
 
 /* palette drawer */
 .drawer{position:fixed;inset:0;z-index:40;background:rgba(17,17,17,.5);display:none}
@@ -87,7 +93,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cell.cur{outline:3px solid var(--ink);outline-offset:2px}
 
 /* modal */
-.modal{position:fixed;inset:0;z-index:60;background:rgba(17,17,17,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(17,17,17,.55);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal .mbox{margin:auto;max-height:none}
 .modal.on{display:flex}
 .mbox{width:100%;max-width:420px;padding:22px 20px;position:relative;animation:pop .22s ease-out}
 @keyframes pop{from{transform:translateY(14px);opacity:0}}
@@ -144,7 +151,7 @@ input:focus{background:var(--yl);box-shadow:3px 3px 0 var(--y)}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .hist{font-size:13.5px;color:#444}
 footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40px}
-@media (max-width:420px){.facts{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.actions .btn{font-size:13px;padding:11px 6px}}
+@media (max-width:420px){.ml{display:none}.ms{display:inline}.card{box-shadow:4px 4px 0 var(--ink)}.qcard,.intro,.sec,.cta{padding:16px}.qtext{font-size:16px}.opt{font-size:15px;padding:11px}.big{font-size:56px}.mbox h3{font-size:21px}.facts{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.actions .btn{font-size:13px;padding:11px 6px}}
 </style>
 </head>
 <body>
@@ -206,7 +213,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
   <div class="actions">
     <div class="wrap">
       <button class="btn ic" id="prevBtn" aria-label="Previous question">←</button>
-      <button class="btn mark" id="markBtn">Mark for review</button>
+      <button class="btn mark" id="markBtn"><span class="ml">Mark for review</span><span class="ms">🔖 Mark</span></button>
       <button class="btn y" id="nextBtn">Save &amp; next</button>
       <button class="btn ic" id="gridBtn" aria-label="All questions">▦</button>
     </div>
@@ -376,7 +383,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     $('prevBtn').disabled=cur===0;
     $('nextBtn').innerHTML=cur===N-1?'Save &amp; finish':'Save &amp; next';
     $('markBtn').classList.toggle('on',st.mark[cur]);
-    $('markBtn').textContent=st.mark[cur]?'Marked ✓':'Mark for review';
+    $('markBtn').querySelector('.ml').textContent=st.mark[cur]?'Marked ✓':'Mark for review'; $('markBtn').querySelector('.ms').textContent=st.mark[cur]?'🔖 Marked':'🔖 Mark';
     var done=st.ans.filter(function(x){return x!==null;}).length;
     $('prog').style.width=(done/N*100)+'%';
     paintGrid();
@@ -405,22 +412,24 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     for(var i=0;i<N;i++){ var k=cls(i); cells[i].className='cell '+k+(i===cur?' cur':''); c[k||'n']++; }
     $('counts').innerHTML='<span><i class="dot d-a"></i>'+c.a+' answered</span><span><i class="dot d-v"></i>'+c.v+' not answered</span><span><i class="dot d-n"></i>'+c.n+' not visited</span><span><i class="dot d-m"></i>'+c.m+' marked</span><span><i class="dot d-am"></i>'+c.am+' answered &amp; marked</span>';
   }
-  $('gridBtn').onclick=function(){ paintGrid(); $('drawer').classList.add('on'); };
-  $('closeGrid').onclick=function(){ $('drawer').classList.remove('on'); };
+  $('gridBtn').onclick=function(){ paintGrid(); $('drawer').classList.add('on'); try{ history.pushState({ng:'grid'},''); }catch(e){} };
+  window.addEventListener('popstate',function(){ if($('drawer').classList.contains('on')) $('drawer').classList.remove('on'); else if($('mSubmit').classList.contains('on')) $('mSubmit').classList.remove('on'); });
+  $('closeGrid').onclick=closeDrawer;
+  function closeDrawer(){ if($('drawer').classList.contains('on')){ $('drawer').classList.remove('on'); if(history.state&&history.state.ng) history.back(); } }
   $('drawer').addEventListener('click',function(e){
-    if(e.target.id==='drawer'){ $('drawer').classList.remove('on'); return; }
+    if(e.target.id==='drawer'){ closeDrawer(); return; }
     var c=e.target.closest('.cell'); if(!c) return;
-    cur=+c.getAttribute('data-i'); render(); $('drawer').classList.remove('on'); window.scrollTo(0,0);
+    cur=+c.getAttribute('data-i'); render(); closeDrawer(); window.scrollTo(0,0);
   });
 
   function openSubmit(){
     var a=st.ans.filter(function(x){return x!==null;}).length, m=st.mark.filter(Boolean).length;
     $('msStats').innerHTML='<div><b>'+a+'</b>Answered</div><div><b>'+(N-a)+'</b>Not answered</div><div><b>'+m+'</b>Marked</div>';
-    $('mSubmit').classList.add('on');
+    $('mSubmit').classList.add('on'); try{ history.pushState({ng:'submit'},''); }catch(e){}
   }
   $('submitBtn').onclick=openSubmit;
-  $('msBack').onclick=function(){ $('mSubmit').classList.remove('on'); };
-  $('msYes').onclick=function(){ $('mSubmit').classList.remove('on'); finish(false); };
+  $('msBack').onclick=function(){ $('mSubmit').classList.remove('on'); if(history.state&&history.state.ng) history.back(); };
+  $('msYes').onclick=function(){ $('mSubmit').classList.remove('on'); if(history.state&&history.state.ng==='submit') history.replaceState(null,''); finish(false); };
 
   function score(){
     var c=0,w=0,sk=0; st.ans.forEach(function(a,i){ if(a===null) sk++; else if(a===Q[i].a) c++; else w++; });

@@ -14,15 +14,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#F5C518">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FBFAF6;color:#111;line-height:1.55}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:only light}
+body{margin:0;overflow-x:hidden;font-family:Inter,system-ui,sans-serif;background:#FBFAF6;color:#111;line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.brand{font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center}
+.brand{white-space:nowrap;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center}
 .brand i{font-style:normal;width:38px;height:38px;border-radius:11px;background:#F5C518;border:2px solid #111;display:grid;place-items:center;box-shadow:2px 2px 0 #111}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#111;font-weight:800;border:2px solid #111;border-radius:12px;padding:11px 16px;box-shadow:4px 4px 0 #111;background:#fff;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
@@ -56,6 +58,7 @@ h1 span{background:#F5C518;padding:0 10px;border-radius:10px;border:3px solid #1
 .cta{background:#F5C518;border:2px solid #111;border-radius:20px;box-shadow:6px 6px 0 #111;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 36px}
 .cta h3{font-family:"Bricolage Grotesque";margin:0;font-size:25px}
 .cta p{margin:6px 0 0;font-size:14.5px}
+@media (max-width:420px){.t,.cta{box-shadow:4px 4px 0 #111}.grid{gap:16px}.btn{padding:10px 13px}.brand{font-size:17px}.how,.cta{padding:18px}h1 span{box-shadow:4px 4px 0 #111}}
 footer{text-align:center;font-size:13px;color:#666;padding:0 20px 34px}
 </style>
 </head>
@@ -63,7 +66,7 @@ footer{text-align:center;font-size:13px;color:#666;padding:0 20px 34px}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="../"><i>🧬</i>NEET Guidance</a>
-    <a class="btn y" href="../free/">Free PDFs →</a>
+    <a class="btn y" href="../free/">🎁 Free PDFs</a>
   </div>
 
   <section class="hero">
