@@ -37,6 +37,7 @@ a.btn{color:var(--ink)}a.btn.g{color:#fff}
 
 /* intro */
 .intro{padding:20px;margin:6px 0 30px}
+.icov{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:4/5;margin:0 auto 18px;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);background:#FBFAF6}
 .pill{display:inline-block;background:var(--ink);color:var(--y);font-weight:800;font-size:12px;border-radius:30px;padding:5px 12px;letter-spacing:.4px}
 .intro h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:12px 0 6px}
 .intro h1 span{background:var(--y);padding:0 8px;border-radius:8px}
@@ -181,6 +182,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
       <a class="btn sm" href="./">All tests</a>
     </div>
     <div class="card intro">
+      <img class="icov" id="iCov" alt="" width="540" height="675">
       <span class="pill">100% REAL NEET PYQs</span>
       <h1 class="h"><span id="iName">Physics</span> <span id="iSuf" style="background:none;padding:0">PYQ Test</span></h1>
       <p style="margin:0;color:#444" id="iDesc">45 real NEET previous-year questions across the whole syllabus. Attempt it like the real exam.</p>
@@ -373,6 +375,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     T=window.NG_TEST; Q=T.questions; N=Q.length; KEY='ng-test-'+id;
     document.title=T.name+' PYQ Test | NEET Guidance by Meenakshi Ma\'am';
     MAX=N*4; MOCK=!!T.mock;
+    $('iCov').src='covers/'+id+'-s.jpg'; $('iCov').alt=T.name+' test cover with Meenakshi Ma\'am';
     $('iName').textContent=T.name; $('iMin').textContent=T.minutes; $('eName').textContent=T.icon+' '+T.name;
     $('iN').textContent=N; $('iMax').textContent=MAX; $('rMax').textContent=' / '+MAX;
     if(MOCK){ $('eName').textContent='🏁 NEET Mock'; $('iSuf').textContent=''; $('iDesc').textContent='180 real NEET PYQs in the real NEET order: Physics, Chemistry, Botany, Zoology. 3 hours, 720 marks. Attempt it in one sitting, like exam day.'; document.title='Full NEET Mock | NEET Guidance by Meenakshi Ma\'am'; }
