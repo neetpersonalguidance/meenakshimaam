@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEET PYQ Test | NEET Guidance by Meenakshi Ma'am</title>
+<meta name="description" content="Free NEET PYQ test: 45 real previous-year questions, timer, NEET marking and a chapter-wise scorecard.">
+<meta name="theme-color" content="#F5C518">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F5C518;--yl:#FFF7D6;--ink:#111;--bg:#FBFAF6;--g:#1E9E5A;--r:#D93838;--p:#7A4CE0;--mut:#666}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.h{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:800;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;background:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.y{background:var(--y)}.btn.k{background:var(--ink);color:var(--y)}.btn.g{background:#25D366;color:#fff}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+[hidden]{display:none!important}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.screen{display:none}.screen.on{display:block}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;font-family:"Bricolage Grotesque";font-weight:800;font-size:18px}
+.brand i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--y);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink)}
+
+/* intro */
+.intro{padding:20px;margin:6px 0 30px}
+.pill{display:inline-block;background:var(--ink);color:var(--y);font-weight:800;font-size:12px;border-radius:30px;padding:5px 12px;letter-spacing:.4px}
+.intro h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:12px 0 6px}
+.intro h1 span{background:var(--y);padding:0 8px;border-radius:8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.facts div{border:2px solid var(--ink);border-radius:12px;padding:10px 6px;text-align:center;background:var(--yl)}
+.facts b{display:block;font-family:"Bricolage Grotesque";font-size:22px;line-height:1.1}
+.facts small{font-size:11.5px;color:#444;font-weight:600}
+.rules{margin:6px 0 18px;padding-left:20px;font-size:14.5px;color:#333}
+.rules li{margin:5px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12.5px;margin:0 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:16px;height:16px;border-radius:5px;border:2px solid var(--ink);display:inline-block}
+.d-a{background:var(--g)}.d-n{background:#fff}.d-v{background:#FFD9D9}.d-m{background:var(--p)}.d-am{background:var(--p);box-shadow:inset 0 0 0 3px var(--g)}
+.resume{background:var(--yl);border:2px dashed var(--ink);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+
+/* exam */
+.ebar{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px solid var(--ink)}
+.ebar .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.ebar .sub{font-family:"Bricolage Grotesque";font-weight:800;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-size:16px;min-width:86px;text-align:center}
+.timer.low{background:var(--r);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.prog{height:6px;background:rgba(0,0,0,.12)}.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+.qwrap{padding:16px 0 120px}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.qno{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px}
+.tag{font-size:12px;font-weight:800;border:1.5px solid var(--ink);border-radius:8px;padding:2px 8px;background:var(--yl);white-space:nowrap}
+.qcard{padding:18px}
+.qtext{font-size:17px;font-weight:600;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px;margin:0 0 10px;font-size:15.5px;transition:background .12s}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:14px;background:#fff}
+.opt.sel{background:var(--yl);box-shadow:3px 3px 0 var(--ink)}
+.opt.sel b{background:var(--ink);color:var(--y)}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:2px solid var(--ink);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.actions .wrap{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px}
+.actions .btn{padding:11px 10px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.ic{width:46px}
+.mark.on{background:var(--p);color:#fff}
+
+/* palette drawer */
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(17,17,17,.5);display:none}
+.drawer.on{display:block}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(360px,92vw);background:var(--bg);border-left:2px solid var(--ink);padding:16px;overflow:auto;animation:slide .2s ease-out}
+@keyframes slide{from{transform:translateX(30px);opacity:0}}
+.panel h3{margin:0 0 4px;font-size:20px}
+.counts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:13px;margin:10px 0 14px}
+.counts span{display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cell{aspect-ratio:1;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;position:relative}
+.cell.v{background:#FFD9D9}.cell.a{background:var(--g);color:#fff}.cell.m{background:var(--p);color:#fff}
+.cell.am{background:var(--p);color:#fff;box-shadow:inset 0 0 0 3px var(--g)}
+.cell.cur{outline:3px solid var(--ink);outline-offset:2px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(17,17,17,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{width:100%;max-width:420px;padding:22px 20px;position:relative;animation:pop .22s ease-out}
+@keyframes pop{from{transform:translateY(14px);opacity:0}}
+.mbox h3{margin:0 0 6px;font-size:23px;line-height:1.15}
+.mbox h3 span{background:var(--y);padding:0 6px;border-radius:6px}
+.mbox p{margin:0 0 12px;color:#444;font-size:14.5px}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+.mstats div{border:2px solid var(--ink);border-radius:10px;padding:8px;text-align:center;font-size:12px;font-weight:600}
+.mstats b{display:block;font-size:22px;font-family:"Bricolage Grotesque"}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+label i{font-style:normal;font-weight:500;color:#777}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:10px;background:#FFFDF4;outline:none}
+input:focus{background:var(--yl);box-shadow:3px 3px 0 var(--y)}
+.ph{display:flex;gap:6px}.ph b{display:grid;place-items:center;padding:0 10px;border:2px solid var(--ink);border-radius:10px;background:var(--y);font-size:15px}
+.err{color:var(--r);font-size:12.5px;min-height:16px;margin-top:4px}
+.fine{font-size:11.5px;color:#666;margin:10px 0 0;text-align:center}
+.lock{display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:14px}
+.lock b{color:var(--y)}
+
+/* result */
+.res-hero{padding:22px 18px;margin:8px 0 18px;text-align:center;background:var(--ink);color:#fff}
+.res-hero .h{color:var(--y)}
+.big{font-family:"Bricolage Grotesque";font-weight:800;font-size:64px;line-height:1;margin:6px 0}
+.big small{font-size:24px;color:#bbb}
+.verdict{display:inline-block;background:var(--y);color:var(--ink);font-weight:800;border-radius:30px;padding:5px 14px;font-size:14px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}
+.stats div{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 4px;text-align:center;font-size:11.5px;font-weight:700;color:#444}
+.stats b{display:block;font-family:"Bricolage Grotesque";font-size:24px;color:var(--ink)}
+.s-c b{color:var(--g)!important}.s-w b{color:var(--r)!important}
+.sec{padding:16px;margin:0 0 18px}
+.sec h2{margin:0 0 10px;font-size:21px}
+.chap{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1.5px dashed #ccc;font-size:14px}
+.chap:last-child{border-bottom:0}
+.chap .bar{grid-column:1/-1;height:8px;border-radius:6px;background:#eee;overflow:hidden;border:1.5px solid var(--ink)}
+.chap .bar i{display:block;height:100%}
+.chap em{font-style:normal;font-weight:800;font-size:13px}
+.weak{background:#FFEDED;border:2px solid var(--r);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.filters button{border:2px solid var(--ink);border-radius:30px;padding:6px 12px;background:#fff;font-weight:700;font-size:13px}
+.filters button.on{background:var(--ink);color:var(--y)}
+.rv{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:0 0 12px;background:#fff}
+.rv .rh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;font-size:13px;font-weight:800}
+.st{border-radius:8px;padding:2px 8px;border:1.5px solid var(--ink)}
+.st.c{background:#D7F5E3}.st.w{background:#FFD9D9}.st.s{background:#eee}
+.rv p{margin:0 0 10px;font-weight:600}
+.ro{font-size:14px;padding:7px 10px;border-radius:9px;border:1.5px solid #ddd;margin:0 0 6px}
+.ro.ok{border-color:var(--g);background:#E5F8EE;font-weight:700}
+.ro.no{border-color:var(--r);background:#FFE9E9;text-decoration:line-through}
+.ex{background:var(--yl);border-radius:10px;padding:9px 11px;font-size:13.5px;margin-top:8px;border:1.5px solid var(--ink)}
+.cta{background:var(--y);padding:18px;margin:0 0 18px}
+.cta h2{margin:0 0 6px;font-size:22px}
+.cta p{margin:0 0 12px;font-size:14.5px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.hist{font-size:13.5px;color:#444}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40px}
+@media (max-width:420px){.facts{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.actions .btn{font-size:13px;padding:11px 6px}}
+</style>
+</head>
+<body>
+
+<!-- 1. Intro -->
+<section class="screen" id="sIntro">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><i>📝</i>NEET Tests</a>
+      <a class="btn sm" href="./">All tests</a>
+    </div>
+    <div class="card intro">
+      <span class="pill">100% REAL NEET PYQs</span>
+      <h1 class="h"><span id="iName">Physics</span> PYQ Test</h1>
+      <p style="margin:0;color:#444">45 real NEET previous-year questions across the whole syllabus. Attempt it like the real exam.</p>
+      <div class="facts">
+        <div><b>45</b><small>Questions</small></div>
+        <div><b id="iMin">60</b><small>Minutes</small></div>
+        <div><b>180</b><small>Marks</small></div>
+        <div><b>+4 −1</b><small>Marking</small></div>
+      </div>
+      <ol class="rules">
+        <li>The timer starts when you tap <b>Start test</b>. The test submits itself when time ends.</li>
+        <li>Your answers are saved on this phone as you go. If you close the page, you can resume.</li>
+        <li>Use <b>Mark for review</b> for doubtful questions. Marked questions with an answer are still counted.</li>
+        <li>Tap the <b>grid icon</b> to jump to any question.</li>
+      </ol>
+      <div class="legend">
+        <span><i class="dot d-a"></i>Answered</span><span><i class="dot d-v"></i>Not answered</span>
+        <span><i class="dot d-n"></i>Not visited</span><span><i class="dot d-m"></i>Marked</span>
+        <span><i class="dot d-am"></i>Answered &amp; marked</span>
+      </div>
+      <div class="resume" id="iResume" hidden></div>
+      <div class="btns">
+        <button class="btn y" id="startBtn">Start test →</button>
+        <button class="btn" id="restartBtn" hidden>Start fresh</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Exam -->
+<section class="screen" id="sExam">
+  <div class="ebar">
+    <div class="wrap">
+      <div class="sub" id="eName">Physics</div>
+      <div class="timer" id="timer" aria-live="off">60:00</div>
+      <button class="btn sm k" id="submitBtn">Submit</button>
+    </div>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+  <div class="wrap qwrap">
+    <div class="qhead"><span class="qno" id="qno">Q1 / 45</span><span class="tag" id="qyear">NEET 2019</span></div>
+    <div class="card qcard">
+      <p class="qtext" id="qtext"></p>
+      <div id="opts"></div>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="wrap">
+      <button class="btn ic" id="prevBtn" aria-label="Previous question">←</button>
+      <button class="btn mark" id="markBtn">Mark for review</button>
+      <button class="btn y" id="nextBtn">Save &amp; next</button>
+      <button class="btn ic" id="gridBtn" aria-label="All questions">▦</button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <div class="panel" role="dialog" aria-label="Question palette">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 class="h">All questions</h3><button class="btn sm" id="closeGrid">Close</button>
+      </div>
+      <div class="counts" id="counts"></div>
+      <div class="grid" id="grid"></div>
+      <div style="margin-top:16px"><button class="btn sm" id="clearBtn">Clear current answer</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Result -->
+<section class="screen" id="sResult">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><i>📝</i>NEET Tests</a>
+      <a class="btn sm" href="./">All tests</a>
+    </div>
+    <div class="card res-hero">
+      <div class="h" id="rName" style="font-size:18px">PHYSICS PYQ TEST · SCORECARD</div>
+      <div class="big"><span id="rScore">0</span><small> / 180</small></div>
+      <div id="rWho" style="color:#ddd;font-size:14px"></div>
+      <div class="verdict" id="rVerdict"></div>
+    </div>
+    <div class="stats">
+      <div class="s-c"><b id="rC">0</b>Correct</div>
+      <div class="s-w"><b id="rW">0</b>Wrong</div>
+      <div><b id="rS">0</b>Skipped</div>
+      <div><b id="rAcc">0%</b>Accuracy</div>
+    </div>
+    <div class="card sec">
+      <h2 class="h">Chapter-wise analysis</h2>
+      <div id="weak"></div>
+      <div id="chaps"></div>
+      <p class="hist" id="rTime"></p>
+    </div>
+    <div class="card cta">
+      <h2 class="h">Want Ma'am to fix your weak chapters?</h2>
+      <p>Personal Guidance: 1:1 calls, a study plan, notes and regular tests till NEET. Full year ₹9,000.</p>
+      <div class="btns">
+        <a class="btn g" id="ctaWa" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+        <a class="btn" href="../">See the program</a>
+      </div>
+    </div>
+    <div class="card sec">
+      <h2 class="h">Review answers</h2>
+      <div class="filters" id="filters">
+        <button data-f="all" class="on">All</button><button data-f="w">Wrong</button><button data-f="s">Skipped</button><button data-f="c">Correct</button>
+      </div>
+      <div id="review"></div>
+    </div>
+    <div class="btns" style="margin:0 0 18px">
+      <button class="btn y" id="retakeBtn">Retake this test</button>
+      <a class="btn" id="shareBtn" target="_blank" rel="noopener">Challenge a friend</a>
+      <a class="btn" href="./">Other tests</a>
+    </div>
+    <p class="hist" id="history"></p>
+  </div>
+  <footer>NEET Guidance by Meenakshi Ma'am · WhatsApp 96062 53579</footer>
+</section>
+
+<!-- Submit confirm -->
+<div class="modal" id="mSubmit">
+  <div class="card mbox" role="dialog" aria-labelledby="msT">
+    <h3 class="h" id="msT">Submit the test?</h3>
+    <p>You can't change answers after submitting.</p>
+    <div class="mstats" id="msStats"></div>
+    <div class="row2"><button class="btn" id="msBack">Go back</button><button class="btn k" id="msYes">Submit</button></div>
+  </div>
+</div>
+
+<!-- Results gate -->
+<div class="modal" id="mGate">
+  <form class="card mbox" id="gForm" novalidate aria-labelledby="gT">
+    <div class="g1">
+      <div class="lock">🔒 <span>Your test is submitted. <b>Your score is ready.</b></span></div>
+      <h3 class="h" id="gT">Unlock your <span>scorecard</span></h3>
+      <p>Enter your details to see your score, chapter-wise analysis and all answers.</p>
+      <label for="gN">Your name</label>
+      <input id="gN" autocomplete="name" maxlength="60" required>
+      <label for="gP">Phone / WhatsApp number</label>
+      <div class="ph"><b>+91</b><input id="gP" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number" required></div>
+      <label for="gE">Email <i>(optional)</i></label>
+      <input id="gE" type="email" inputmode="email" autocomplete="email" maxlength="80">
+      <div class="err" role="alert" id="gErr"></div>
+      <button class="btn y" type="submit" style="width:100%">Continue →</button>
+      <p class="fine">Ma'am's team may message you on WhatsApp about NEET guidance. No spam.</p>
+    </div>
+    <div class="g2" hidden>
+      <h3 class="h">Last step, <span>tap send</span> ✓</h3>
+      <p>Send your details to Ma'am on WhatsApp. Your scorecard opens right after.</p>
+      <a class="btn g" id="gWa" target="_blank" rel="noopener" style="width:100%;flex-direction:column;gap:0">Send on WhatsApp &amp; see score<small style="font-weight:500;font-size:12px">Opens WhatsApp · 96062 53579</small></a>
+      <button type="button" class="btn sm" id="gEdit" style="margin-top:12px">← Edit details</button>
+    </div>
+  </form>
+</div>
+
+<script src="../ga.js" defer></script>
+<script>
+(function(){
+  var WA='919606253579';
+  var id=(new URLSearchParams(location.search).get('t')||'').toLowerCase();
+  if(!/^(physics|chemistry|botany|zoology)$/.test(id)){ location.replace('./'); return; }
+
+  var s=document.createElement('script'); s.src='data/'+id+'.js?v=1';
+  s.onload=init; s.onerror=function(){ document.body.innerHTML='<p style="padding:30px">Could not load the test. Check your internet and refresh.</p>'; };
+  document.head.appendChild(s);
+
+  function $(x){ return document.getElementById(x); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function track(n,p){ try{ window.ngTrack && ngTrack(n,p); }catch(e){} }
+
+  var T,Q,N,KEY,st,tick=null,cur=0,filter='all';
+
+  function init(){
+    T=window.NG_TEST; Q=T.questions; N=Q.length; KEY='ng-test-'+id;
+    document.title=T.name+' PYQ Test | NEET Guidance by Meenakshi Ma\'am';
+    $('iName').textContent=T.name; $('iMin').textContent=T.minutes; $('eName').textContent=T.icon+' '+T.name;
+    $('rName').textContent=T.name.toUpperCase()+' PYQ TEST · SCORECARD';
+    st=load(KEY,null);
+    if(st && st.done && st.unlocked){ showResult(); return; }
+    if(st && st.done && !st.unlocked){ show('sIntro'); openGate(); return; }
+    if(st && st.endAt){
+      if(Date.now()>=st.endAt){ finish(true); return; }
+      $('iResume').hidden=false;
+      var a=st.ans.filter(function(x){return x!==null;}).length;
+      $('iResume').innerHTML='⏸ You have a test in progress: <b>'+a+'/'+N+'</b> answered, <b>'+fmt(Math.round((st.endAt-Date.now())/1000))+'</b> left. The timer keeps running while you are away.';
+      $('startBtn').textContent='Resume test →'; $('restartBtn').hidden=false;
+    }
+    show('sIntro');
+  }
+
+  function show(sc){ ['sIntro','sExam','sResult'].forEach(function(x){ $(x).classList.toggle('on',x===sc); }); window.scrollTo(0,0); }
+  function fresh(){ return {start:Date.now(), endAt:Date.now()+T.minutes*60000, ans:Array(N).fill(null), mark:Array(N).fill(false), seen:Array(N).fill(false), cur:0, done:false}; }
+
+  $('startBtn').onclick=function(){
+    if(!st || !st.endAt || st.done){ st=fresh(); track('test_start',{test:id}); }
+    save(KEY,st); startExam();
+  };
+  $('restartBtn').onclick=function(){ if(confirmFresh()){ st=fresh(); save(KEY,st); track('test_start',{test:id}); startExam(); } };
+  function confirmFresh(){ return window.confirm ? window.confirm('Start again? Your current answers will be cleared.') : true; }
+
+  function startExam(){
+    cur=st.cur||0; show('sExam'); render(); buildGrid();
+    clearInterval(tick); tick=setInterval(updTimer,500); updTimer();
+  }
+  function fmt(sec){ sec=Math.max(0,sec); var m=Math.floor(sec/60), s2=sec%60; return (m<10?'0':'')+m+':'+(s2<10?'0':'')+s2; }
+  function updTimer(){
+    var left=Math.round((st.endAt-Date.now())/1000);
+    $('timer').textContent=fmt(left); $('timer').classList.toggle('low',left<=300);
+    if(left<=0){ clearInterval(tick); finish(true); }
+  }
+
+  function render(){
+    var q=Q[cur]; st.seen[cur]=true; st.cur=cur; save(KEY,st);
+    $('qno').textContent='Q'+(cur+1)+' / '+N; $('qyear').textContent=q.y;
+    $('qtext').textContent=q.q;
+    var h=''; for(var i=0;i<4;i++){ h+='<button class="opt'+(st.ans[cur]===i?' sel':'')+'" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(q.o[i])+'</span></button>'; }
+    $('opts').innerHTML=h;
+    $('prevBtn').disabled=cur===0;
+    $('nextBtn').innerHTML=cur===N-1?'Save &amp; finish':'Save &amp; next';
+    $('markBtn').classList.toggle('on',st.mark[cur]);
+    $('markBtn').textContent=st.mark[cur]?'Marked ✓':'Mark for review';
+    var done=st.ans.filter(function(x){return x!==null;}).length;
+    $('prog').style.width=(done/N*100)+'%';
+    paintGrid();
+  }
+  $('opts').addEventListener('click',function(e){
+    var b=e.target.closest('.opt'); if(!b) return;
+    var i=+b.getAttribute('data-i');
+    st.ans[cur]=(st.ans[cur]===i)?null:i; save(KEY,st); render();
+  });
+  $('nextBtn').onclick=function(){ if(cur<N-1){ cur++; render(); window.scrollTo(0,0); } else openSubmit(); };
+  $('prevBtn').onclick=function(){ if(cur>0){ cur--; render(); window.scrollTo(0,0); } };
+  $('markBtn').onclick=function(){ st.mark[cur]=!st.mark[cur]; save(KEY,st); if(st.mark[cur] && cur<N-1){ cur++; } render(); };
+  $('clearBtn').onclick=function(){ st.ans[cur]=null; save(KEY,st); render(); };
+
+  function cls(i){
+    var a=st.ans[i]!==null, m=st.mark[i];
+    return a&&m?'am':m?'m':a?'a':st.seen[i]?'v':'';
+  }
+  function buildGrid(){
+    var h=''; for(var i=0;i<N;i++) h+='<button class="cell" data-i="'+i+'">'+(i+1)+'</button>';
+    $('grid').innerHTML=h; paintGrid();
+  }
+  function paintGrid(){
+    var cells=$('grid').children; if(!cells.length) return;
+    var c={a:0,v:0,n:0,m:0,am:0};
+    for(var i=0;i<N;i++){ var k=cls(i); cells[i].className='cell '+k+(i===cur?' cur':''); c[k||'n']++; }
+    $('counts').innerHTML='<span><i class="dot d-a"></i>'+c.a+' answered</span><span><i class="dot d-v"></i>'+c.v+' not answered</span><span><i class="dot d-n"></i>'+c.n+' not visited</span><span><i class="dot d-m"></i>'+c.m+' marked</span><span><i class="dot d-am"></i>'+c.am+' answered &amp; marked</span>';
+  }
+  $('gridBtn').onclick=function(){ paintGrid(); $('drawer').classList.add('on'); };
+  $('closeGrid').onclick=function(){ $('drawer').classList.remove('on'); };
+  $('drawer').addEventListener('click',function(e){
+    if(e.target.id==='drawer'){ $('drawer').classList.remove('on'); return; }
+    var c=e.target.closest('.cell'); if(!c) return;
+    cur=+c.getAttribute('data-i'); render(); $('drawer').classList.remove('on'); window.scrollTo(0,0);
+  });
+
+  function openSubmit(){
+    var a=st.ans.filter(function(x){return x!==null;}).length, m=st.mark.filter(Boolean).length;
+    $('msStats').innerHTML='<div><b>'+a+'</b>Answered</div><div><b>'+(N-a)+'</b>Not answered</div><div><b>'+m+'</b>Marked</div>';
+    $('mSubmit').classList.add('on');
+  }
+  $('submitBtn').onclick=openSubmit;
+  $('msBack').onclick=function(){ $('mSubmit').classList.remove('on'); };
+  $('msYes').onclick=function(){ $('mSubmit').classList.remove('on'); finish(false); };
+
+  function score(){
+    var c=0,w=0,sk=0; st.ans.forEach(function(a,i){ if(a===null) sk++; else if(a===Q[i].a) c++; else w++; });
+    return {c:c,w:w,s:sk,marks:c*4-w,acc:(c+w)?Math.round(c/(c+w)*100):0};
+  }
+  function finish(auto){
+    clearInterval(tick);
+    st.done=true; st.doneAt=Math.min(Date.now(),st.endAt); st.auto=auto; save(KEY,st);
+    track('test_submit',{test:id,auto:auto?1:0});
+    show('sIntro'); openGate(auto);
+  }
+
+  /* -------- results gate -------- */
+  var gN=$('gN'),gP=$('gP'),gE=$('gE');
+  function openGate(auto){
+    var l=load('ng-lead',null);
+    if(l){ gN.value=l.name||''; gP.value=l.phone||''; gE.value=l.email||''; }
+    document.querySelector('#gForm .g1').hidden=false; document.querySelector('#gForm .g2').hidden=true;
+    if(auto) document.querySelector('#gForm .lock span').innerHTML='Time up! Your test was submitted. <b>Your score is ready.</b>';
+    $('iResume').hidden=true; $('startBtn').hidden=true; $('restartBtn').hidden=true;
+    $('mGate').classList.add('on');
+  }
+  gP.addEventListener('input',function(){ gP.value=gP.value.replace(/\D/g,'').slice(0,10); });
+  $('gForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=gN.value.trim().replace(/\s+/g,' '), phone=gP.value.replace(/\D/g,''), email=gE.value.trim();
+    if(name.length<2){ $('gErr').textContent='Please enter your name.'; gN.focus(); return; }
+    if(!/^[6-9]\d{9}$/.test(phone)){ $('gErr').textContent='Please enter a valid 10-digit mobile number.'; gP.focus(); return; }
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $('gErr').textContent='That email looks wrong. Fix it or leave it empty.'; gE.focus(); return; }
+    $('gErr').textContent='';
+    var lead=load('ng-lead',{}); lead.name=name; lead.phone=phone; lead.email=email; lead.at=lead.at||Date.now(); save('ng-lead',lead);
+    st.who={name:name,phone:phone,email:email}; save(KEY,st);
+    var r=score();
+    var msg='Hi Ma\'am 👋 I just took the '+T.name+' PYQ Test on your website.\n\nScore: '+r.marks+'/180 ('+r.c+' correct, '+r.w+' wrong, '+r.s+' skipped)\n\nName: '+name+'\nPhone: +91 '+phone+(email?'\nEmail: '+email:'')+'\n\nPlease guide me on my weak chapters.';
+    $('gWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    document.querySelector('#gForm .g1').hidden=true; document.querySelector('#gForm .g2').hidden=false;
+  });
+  $('gEdit').onclick=function(){ document.querySelector('#gForm .g1').hidden=false; document.querySelector('#gForm .g2').hidden=true; };
+  $('gWa').addEventListener('click',function(){
+    st.unlocked=true; save(KEY,st); track('test_unlock',{test:id});
+    setTimeout(function(){ $('mGate').classList.remove('on'); showResult(); },300);
+  });
+
+  /* -------- scorecard -------- */
+  function showResult(){
+    var r=score();
+    // history (once per finished attempt)
+    var H=load('ng-test-hist-'+id,[]);
+    if(!H.length || H[H.length-1].t!==st.doneAt){ H.push({t:st.doneAt,m:r.marks}); H=H.slice(-10); save('ng-test-hist-'+id,H); }
+    $('rScore').textContent=r.marks;
+    $('rWho').textContent=(st.who&&st.who.name?st.who.name+' · ':'')+new Date(st.doneAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    var pct=r.marks/180;
+    $('rVerdict').textContent=pct>=0.8?'🔥 Topper zone':pct>=0.6?'💪 Good, push for 160+':pct>=0.4?'📈 Getting there':'🌱 Start with NCERT + PYQs';
+    $('rC').textContent=r.c; $('rW').textContent=r.w; $('rS').textContent=r.s; $('rAcc').textContent=r.acc+'%';
+    var used=Math.round((st.doneAt-st.start)/1000);
+    $('rTime').textContent='Time taken: '+fmt(used)+' of '+T.minutes+':00'+(st.auto?' (auto-submitted when time ended)':'')+'.';
+
+    // chapters
+    var ch={},order=[];
+    Q.forEach(function(q,i){
+      if(!ch[q.c]){ ch[q.c]={t:0,c:0,w:0}; order.push(q.c); }
+      ch[q.c].t++; var a=st.ans[i]; if(a===null) return; if(a===q.a) ch[q.c].c++; else ch[q.c].w++;
+    });
+    var h='',weak=[];
+    order.forEach(function(k){
+      var o=ch[k], p=o.c/o.t, col=p>=0.75?'#1E9E5A':p>=0.4?'#F5C518':'#D93838';
+      if(p<0.5) weak.push(k);
+      h+='<div class="chap"><span>'+esc(k)+'</span><em>'+o.c+'/'+o.t+' · '+(o.c*4-o.w)+' marks</em><div class="bar"><i style="width:'+Math.max(4,p*100)+'%;background:'+col+'"></i></div></div>';
+    });
+    $('chaps').innerHTML=h;
+    $('weak').innerHTML=weak.length?'<div class="weak">⚠️ <b>Revise first:</b> '+weak.slice(0,5).map(esc).join(', ')+(weak.length>5?' and '+(weak.length-5)+' more':'')+'. Read these NCERT chapters again and redo the questions you got wrong.</div>':'<div class="weak" style="background:#E5F8EE;border-color:#1E9E5A">✅ No weak chapter below 50%. Keep practising full PYQ papers.</div>';
+
+    $('ctaWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Ma\'am, I scored '+r.marks+'/180 in the '+T.name+' PYQ Test. I want to know about Personal Guidance.');
+    $('shareBtn').href='https://wa.me/?text='+encodeURIComponent('I scored '+r.marks+'/180 in a 45-question NEET '+T.name+' PYQ test 💪 Can you beat me? Take it free: https://neetpersonalguidance.github.io/meenakshimaam/tests/');
+    renderReview();
+    if(H.length>1){ $('history').textContent='Your past scores in this test: '+H.map(function(x){return x.m;}).join(' → '); }
+    show('sResult');
+  }
+  function renderReview(){
+    var h='';
+    Q.forEach(function(q,i){
+      var a=st.ans[i], k=a===null?'s':a===q.a?'c':'w';
+      if(filter!=='all' && filter!==k) return;
+      var lab=k==='c'?'Correct +4':k==='w'?'Wrong −1':'Skipped 0';
+      h+='<div class="rv"><div class="rh"><span>Q'+(i+1)+' · '+esc(q.y)+'</span><span class="st '+k+'">'+lab+'</span></div><p>'+esc(q.q)+'</p>';
+      for(var j=0;j<4;j++){
+        var c=j===q.a?' ok':(j===a?' no':'');
+        h+='<div class="ro'+c+'">('+(j+1)+') '+esc(q.o[j])+(j===q.a?' ✓':'')+(j===a&&j!==q.a?' (your answer)':'')+'</div>';
+      }
+      h+='<div class="ex"><b>Why:</b> '+esc(q.e)+'</div><div style="font-size:12px;color:#777;margin-top:6px">Chapter: '+esc(q.c)+'</div></div>';
+    });
+    $('review').innerHTML=h||'<p style="color:#666">Nothing here.</p>';
+  }
+  $('filters').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; filter=b.getAttribute('data-f');
+    Array.prototype.forEach.call(this.children,function(x){ x.classList.toggle('on',x===b); }); renderReview();
+  });
+  $('retakeBtn').onclick=function(){ st=fresh(); save(KEY,st); track('test_start',{test:id,retake:1}); startExam(); };
+
+  document.addEventListener('keydown',function(e){
+    if(!$('sExam').classList.contains('on')) return;
+    if(/^[1-4]$/.test(e.key) && !$('mSubmit').classList.contains('on')){ var i=+e.key-1; st.ans[cur]=(st.ans[cur]===i)?null:i; save(KEY,st); render(); }
+    if(e.key==='ArrowRight') $('nextBtn').click(); if(e.key==='ArrowLeft') $('prevBtn').click();
+  });
+})();
+</script>
+</body>
+</html>
