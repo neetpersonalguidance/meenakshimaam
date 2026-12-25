@@ -150,6 +150,20 @@ input:focus{background:var(--yl);box-shadow:3px 3px 0 var(--y)}
 .cta p{margin:0 0 12px;font-size:14.5px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .hist{font-size:13.5px;color:#444}
+.secs{display:flex;gap:6px;overflow-x:auto;padding:8px max(18px,env(safe-area-inset-left));background:#fff;border-top:2px solid var(--ink);scrollbar-width:none}
+.secs::-webkit-scrollbar{display:none}
+.secs button{flex:none;border:2px solid var(--ink);border-radius:30px;padding:5px 12px;font-weight:800;font-size:13px;background:#fff}
+.secs button.on{background:var(--ink);color:var(--y)}
+.secs button small{font-weight:600;opacity:.75;margin-left:4px}
+.tag.subj{background:var(--ink);color:var(--y)}
+.ghead{grid-column:1/-1;font-family:"Bricolage Grotesque";font-weight:800;font-size:16px;margin:10px 0 0}
+.ghead:first-child{margin-top:0}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1.5px dashed #ccc;font-size:15px}
+.srow:last-child{border-bottom:0}
+.srow b{font-family:"Bricolage Grotesque";font-size:20px}
+.srow small{grid-column:1/-1;color:#555;font-size:12.5px}
+.chead{font-family:"Bricolage Grotesque";font-weight:800;font-size:17px;margin:16px 0 2px;padding-top:6px;border-top:2px solid var(--ink)}
+.chead:first-child{margin-top:0;border-top:0}
 .cardwrap{position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#0B0B0B;aspect-ratio:9/16;max-height:56vh;margin:0 auto}
 .cardwrap img{display:block;width:100%;height:100%;object-fit:contain}
 .cardload{position:absolute;inset:0;display:grid;place-items:center;color:#F5C518;font-weight:700}
@@ -168,12 +182,12 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     </div>
     <div class="card intro">
       <span class="pill">100% REAL NEET PYQs</span>
-      <h1 class="h"><span id="iName">Physics</span> PYQ Test</h1>
-      <p style="margin:0;color:#444">45 real NEET previous-year questions across the whole syllabus. Attempt it like the real exam.</p>
+      <h1 class="h"><span id="iName">Physics</span> <span id="iSuf" style="background:none;padding:0">PYQ Test</span></h1>
+      <p style="margin:0;color:#444" id="iDesc">45 real NEET previous-year questions across the whole syllabus. Attempt it like the real exam.</p>
       <div class="facts">
-        <div><b>45</b><small>Questions</small></div>
+        <div><b id="iN">45</b><small>Questions</small></div>
         <div><b id="iMin">60</b><small>Minutes</small></div>
-        <div><b>180</b><small>Marks</small></div>
+        <div><b id="iMax">180</b><small>Marks</small></div>
         <div><b>+4 −1</b><small>Marking</small></div>
       </div>
       <ol class="rules">
@@ -205,9 +219,10 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
       <button class="btn sm k" id="submitBtn">Submit</button>
     </div>
     <div class="prog"><i id="prog"></i></div>
+    <div class="secs" id="secs" hidden></div>
   </div>
   <div class="wrap qwrap">
-    <div class="qhead"><span class="qno" id="qno">Q1 / 45</span><span class="tag" id="qyear">NEET 2019</span></div>
+    <div class="qhead"><span class="qno" id="qno">Q1 / 45</span><span style="display:flex;gap:6px;align-items:center"><span class="tag subj" id="qsub" hidden></span><span class="tag" id="qyear">NEET 2019</span></span></div>
     <div class="card qcard">
       <p class="qtext" id="qtext"></p>
       <div id="opts"></div>
@@ -242,7 +257,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     </div>
     <div class="card res-hero">
       <div class="h" id="rName" style="font-size:18px">PHYSICS PYQ TEST · SCORECARD</div>
-      <div class="big"><span id="rScore">0</span><small> / 180</small></div>
+      <div class="big"><span id="rScore">0</span><small id="rMax"> / 180</small></div>
       <div id="rWho" style="color:#ddd;font-size:14px"></div>
       <div class="verdict" id="rVerdict"></div>
     </div>
@@ -253,6 +268,10 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
       <div><b id="rAcc">0%</b>Accuracy</div>
     </div>
     <button class="btn y" id="cardBtn" style="width:100%;margin:0 0 18px;font-size:16px">📸 Share my score card</button>
+    <div class="card sec" id="subjBox" hidden>
+      <h2 class="h">Subject-wise score</h2>
+      <div id="subjRows"></div>
+    </div>
     <div class="card sec">
       <h2 class="h">Chapter-wise analysis</h2>
       <div id="weak"></div>
@@ -336,9 +355,9 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
 (function(){
   var WA='919606253579';
   var id=(new URLSearchParams(location.search).get('t')||'').toLowerCase();
-  if(!/^(physics|chemistry|botany|zoology)$/.test(id)){ location.replace('./'); return; }
+  if(!/^(physics|chemistry|botany|zoology|mock)$/.test(id)){ location.replace('./'); return; }
 
-  var s=document.createElement('script'); s.src='data/'+id+'.js?v=1';
+  var s=document.createElement('script'); s.src='data/'+id+'.js?v=2';
   s.onload=init; s.onerror=function(){ document.body.innerHTML='<p style="padding:30px">Could not load the test. Check your internet and refresh.</p>'; };
   document.head.appendChild(s);
 
@@ -348,13 +367,17 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
   function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   function track(n,p){ try{ window.ngTrack && ngTrack(n,p); }catch(e){} }
 
-  var T,Q,N,KEY,st,tick=null,cur=0,filter='all';
+  var T,Q,N,KEY,st,tick=null,cur=0,filter='all',MAX=180,MOCK=false,SECS=[];
 
   function init(){
     T=window.NG_TEST; Q=T.questions; N=Q.length; KEY='ng-test-'+id;
     document.title=T.name+' PYQ Test | NEET Guidance by Meenakshi Ma\'am';
+    MAX=N*4; MOCK=!!T.mock;
     $('iName').textContent=T.name; $('iMin').textContent=T.minutes; $('eName').textContent=T.icon+' '+T.name;
-    $('rName').textContent=T.name.toUpperCase()+' PYQ TEST · SCORECARD';
+    $('iN').textContent=N; $('iMax').textContent=MAX; $('rMax').textContent=' / '+MAX;
+    if(MOCK){ $('eName').textContent='🏁 NEET Mock'; $('iSuf').textContent=''; $('iDesc').textContent='180 real NEET PYQs in the real NEET order: Physics, Chemistry, Botany, Zoology. 3 hours, 720 marks. Attempt it in one sitting, like exam day.'; document.title='Full NEET Mock | NEET Guidance by Meenakshi Ma\'am'; }
+    $('rName').textContent=(MOCK?'FULL NEET MOCK':T.name.toUpperCase()+' PYQ TEST')+' · SCORECARD';
+    if(MOCK){ var last=null; Q.forEach(function(q,i){ if(q.s!==last){ SECS.push({s:q.s,from:i}); last=q.s; } }); SECS.forEach(function(x,k){ x.to=(k<SECS.length-1?SECS[k+1].from:N)-1; }); }
     st=load(KEY,null);
     if(st && st.done && st.unlocked){ showResult(); return; }
     if(st && st.done && !st.unlocked){ show('sIntro'); openGate(); return; }
@@ -379,10 +402,10 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
   function confirmFresh(){ return window.confirm ? window.confirm('Start again? Your current answers will be cleared.') : true; }
 
   function startExam(){
-    cur=st.cur||0; show('sExam'); render(); buildGrid();
+    cur=st.cur||0; show('sExam'); buildSecs(); render(); buildGrid();
     clearInterval(tick); tick=setInterval(updTimer,500); updTimer();
   }
-  function fmt(sec){ sec=Math.max(0,sec); var m=Math.floor(sec/60), s2=sec%60; return (m<10?'0':'')+m+':'+(s2<10?'0':'')+s2; }
+  function fmt(sec){ sec=Math.max(0,sec); var h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s2=sec%60; return (h?h+':':'')+(m<10?'0':'')+m+':'+(s2<10?'0':'')+s2; }
   function updTimer(){
     var left=Math.round((st.endAt-Date.now())/1000);
     $('timer').textContent=fmt(left); $('timer').classList.toggle('low',left<=300);
@@ -392,6 +415,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
   function render(){
     var q=Q[cur]; st.seen[cur]=true; st.cur=cur; save(KEY,st);
     $('qno').textContent='Q'+(cur+1)+' / '+N; $('qyear').textContent=q.y;
+    if(MOCK){ $('qsub').hidden=false; $('qsub').textContent=q.s; paintSecs(); }
     $('qtext').textContent=q.q;
     var h=''; for(var i=0;i<4;i++){ h+='<button class="opt'+(st.ans[cur]===i?' sel':'')+'" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(q.o[i])+'</span></button>'; }
     $('opts').innerHTML=h;
@@ -418,11 +442,20 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     return a&&m?'am':m?'m':a?'a':st.seen[i]?'v':'';
   }
   function buildGrid(){
-    var h=''; for(var i=0;i<N;i++) h+='<button class="cell" data-i="'+i+'">'+(i+1)+'</button>';
+    var h=''; for(var i=0;i<N;i++){ if(MOCK && (i===0||Q[i].s!==Q[i-1].s)) h+='<div class="ghead">'+esc(Q[i].s)+'</div>'; h+='<button class="cell" data-i="'+i+'">'+(i+1)+'</button>'; }
     $('grid').innerHTML=h; paintGrid();
   }
+  function buildSecs(){
+    if(!MOCK) return; $('secs').hidden=false;
+    $('secs').innerHTML=SECS.map(function(x,k){ return '<button data-k="'+k+'">'+esc(x.s)+'<small>'+(x.from+1)+'–'+(x.to+1)+'</small></button>'; }).join('');
+  }
+  function paintSecs(){
+    var b=$('secs').children; SECS.forEach(function(x,k){ if(b[k]) b[k].classList.toggle('on',cur>=x.from&&cur<=x.to); });
+    var on=$('secs').querySelector('.on'); if(on && on.scrollIntoView) try{ on.scrollIntoView({block:'nearest',inline:'nearest'}); }catch(e){}
+  }
+  $('secs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cur=SECS[+b.getAttribute('data-k')].from; render(); window.scrollTo(0,0); });
   function paintGrid(){
-    var cells=$('grid').children; if(!cells.length) return;
+    var cells=$('grid').querySelectorAll('.cell'); if(!cells.length) return;
     var c={a:0,v:0,n:0,m:0,am:0};
     for(var i=0;i<N;i++){ var k=cls(i); cells[i].className='cell '+k+(i===cur?' cur':''); c[k||'n']++; }
     $('counts').innerHTML='<span><i class="dot d-a"></i>'+c.a+' answered</span><span><i class="dot d-v"></i>'+c.v+' not answered</span><span><i class="dot d-n"></i>'+c.n+' not visited</span><span><i class="dot d-m"></i>'+c.m+' marked</span><span><i class="dot d-am"></i>'+c.am+' answered &amp; marked</span>';
@@ -450,6 +483,10 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     var c=0,w=0,sk=0; st.ans.forEach(function(a,i){ if(a===null) sk++; else if(a===Q[i].a) c++; else w++; });
     return {c:c,w:w,s:sk,marks:c*4-w,acc:(c+w)?Math.round(c/(c+w)*100):0};
   }
+  function secScores(){
+    return SECS.map(function(x){ var c=0,w=0,sk=0; for(var i=x.from;i<=x.to;i++){ var a=st.ans[i]; if(a===null) sk++; else if(a===Q[i].a) c++; else w++; } return {s:x.s,c:c,w:w,sk:sk,m:c*4-w,max:(x.to-x.from+1)*4}; });
+  }
+  function secLine(){ return secScores().map(function(x){ return x.s+' '+x.m+'/'+x.max; }).join(' · '); }
   function finish(auto){
     clearInterval(tick);
     st.done=true; st.doneAt=Math.min(Date.now(),st.endAt); st.auto=auto; save(KEY,st);
@@ -478,7 +515,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     var lead=load('ng-lead',{}); lead.name=name; lead.phone=phone; lead.email=email; lead.at=lead.at||Date.now(); save('ng-lead',lead);
     st.who={name:name,phone:phone,email:email}; save(KEY,st);
     var r=score();
-    var msg='Hi Ma\'am 👋 I just took the '+T.name+' PYQ Test on your website.\n\nScore: '+r.marks+'/180 ('+r.c+' correct, '+r.w+' wrong, '+r.s+' skipped)\n\nName: '+name+'\nPhone: +91 '+phone+(email?'\nEmail: '+email:'')+'\n\nPlease guide me on my weak chapters.';
+    var tn=MOCK?'Full NEET Mock':T.name+' PYQ Test'; var msg='Hi Ma\'am 👋 I just took the '+tn+' on your website.\n\nScore: '+r.marks+'/'+MAX+' ('+r.c+' correct, '+r.w+' wrong, '+r.s+' skipped)\n\nName: '+name+'\nPhone: +91 '+phone+(email?'\nEmail: '+email:'')+(MOCK?'\n'+secLine():'')+'\n\nPlease guide me on my weak chapters.';
     $('gWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     document.querySelector('#gForm .g1').hidden=true; document.querySelector('#gForm .g2').hidden=false;
   });
@@ -496,29 +533,35 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     if(!H.length || H[H.length-1].t!==st.doneAt){ H.push({t:st.doneAt,m:r.marks}); H=H.slice(-10); save('ng-test-hist-'+id,H); }
     $('rScore').textContent=r.marks;
     $('rWho').textContent=(st.who&&st.who.name?st.who.name+' · ':'')+new Date(st.doneAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-    var pct=r.marks/180;
-    $('rVerdict').textContent=pct>=0.8?'🔥 Topper zone':pct>=0.6?'💪 Good, push for 160+':pct>=0.4?'📈 Getting there':'🌱 Start with NCERT + PYQs';
+    var pct=r.marks/MAX;
+    $('rVerdict').textContent=pct>=0.8?'🔥 Topper zone':pct>=0.6?(MOCK?'💪 Good, push for 600+':'💪 Good, push for 160+'):pct>=0.4?'📈 Getting there':'🌱 Start with NCERT + PYQs';
     $('rC').textContent=r.c; $('rW').textContent=r.w; $('rS').textContent=r.s; $('rAcc').textContent=r.acc+'%';
     var used=Math.round((st.doneAt-st.start)/1000);
-    $('rTime').textContent='Time taken: '+fmt(used)+' of '+T.minutes+':00'+(st.auto?' (auto-submitted when time ended)':'')+'.';
+    $('rTime').textContent='Time taken: '+fmt(used)+' of '+fmt(T.minutes*60)+(st.auto?' (auto-submitted when time ended)':'')+'.';
 
     // chapters
     var ch={},order=[];
     Q.forEach(function(q,i){
-      if(!ch[q.c]){ ch[q.c]={t:0,c:0,w:0}; order.push(q.c); }
-      ch[q.c].t++; var a=st.ans[i]; if(a===null) return; if(a===q.a) ch[q.c].c++; else ch[q.c].w++;
+      var key=(q.s||'')+'|'+q.c;
+      if(!ch[key]){ ch[key]={t:0,c:0,w:0,s:q.s||'',n:q.c}; order.push(key); }
+      ch[key].t++; var a=st.ans[i]; if(a===null) return; if(a===q.a) ch[key].c++; else ch[key].w++;
     });
-    var h='',weak=[];
+    var h='',weak=[],lastS=null;
     order.forEach(function(k){
       var o=ch[k], p=o.c/o.t, col=p>=0.75?'#1E9E5A':p>=0.4?'#F5C518':'#D93838';
-      if(p<0.5) weak.push(k);
-      h+='<div class="chap"><span>'+esc(k)+'</span><em>'+o.c+'/'+o.t+' · '+(o.c*4-o.w)+' marks</em><div class="bar"><i style="width:'+Math.max(4,p*100)+'%;background:'+col+'"></i></div></div>';
+      if(MOCK && o.s!==lastS){ h+='<div class="chead">'+esc(o.s)+'</div>'; lastS=o.s; }
+      if(p<0.5) weak.push(o.n);
+      h+='<div class="chap"><span>'+esc(o.n)+'</span><em>'+o.c+'/'+o.t+' · '+(o.c*4-o.w)+' marks</em><div class="bar"><i style="width:'+Math.max(4,p*100)+'%;background:'+col+'"></i></div></div>';
     });
+    if(MOCK){
+      $('subjBox').hidden=false;
+      $('subjRows').innerHTML=secScores().map(function(x){ return '<div class="srow"><span>'+esc(x.s)+'</span><b>'+x.m+' / '+x.max+'</b><small>'+x.c+' correct · '+x.w+' wrong · '+x.sk+' skipped</small></div>'; }).join('');
+    }
     $('chaps').innerHTML=h;
     $('weak').innerHTML=weak.length?'<div class="weak">⚠️ <b>Revise first:</b> '+weak.slice(0,5).map(esc).join(', ')+(weak.length>5?' and '+(weak.length-5)+' more':'')+'. Read these NCERT chapters again and redo the questions you got wrong.</div>':'<div class="weak" style="background:#E5F8EE;border-color:#1E9E5A">✅ No weak chapter below 50%. Keep practising full PYQ papers.</div>';
 
-    $('ctaWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Ma\'am, I scored '+r.marks+'/180 in the '+T.name+' PYQ Test. I want to know about Personal Guidance.');
-    $('shareBtn').href='https://wa.me/?text='+encodeURIComponent('I scored '+r.marks+'/180 in a 45-question NEET '+T.name+' PYQ test 💪 Can you beat me? Take it free: https://neetpersonalguidance.github.io/meenakshimaam/tests/');
+    $('ctaWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Ma\'am, I scored '+r.marks+'/'+MAX+' in the '+(MOCK?'Full NEET Mock':T.name+' PYQ Test')+'. I want to know about Personal Guidance.');
+    $('shareBtn').href='https://wa.me/?text='+encodeURIComponent('I scored '+r.marks+'/'+MAX+' in '+(MOCK?'a full 180-question NEET mock':'a 45-question NEET '+T.name+' PYQ test')+' 💪 Can you beat me? Take it free: https://neetpersonalguidance.github.io/meenakshimaam/tests/');
     renderReview();
     if(H.length>1){ $('history').textContent='Your past scores in this test: '+H.map(function(x){return x.m;}).join(' → '); }
     show('sResult');
@@ -529,7 +572,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
       var a=st.ans[i], k=a===null?'s':a===q.a?'c':'w';
       if(filter!=='all' && filter!==k) return;
       var lab=k==='c'?'Correct +4':k==='w'?'Wrong −1':'Skipped 0';
-      h+='<div class="rv"><div class="rh"><span>Q'+(i+1)+' · '+esc(q.y)+'</span><span class="st '+k+'">'+lab+'</span></div><p>'+esc(q.q)+'</p>';
+      h+='<div class="rv"><div class="rh"><span>Q'+(i+1)+' · '+(q.s?esc(q.s)+' · ':'')+esc(q.y)+'</span><span class="st '+k+'">'+lab+'</span></div><p>'+esc(q.q)+'</p>';
       for(var j=0;j<4;j++){
         var c=j===q.a?' ok':(j===a?' no':'');
         h+='<div class="ro'+c+'">('+(j+1)+') '+esc(q.o[j])+(j===q.a?' ✓':'')+(j===a&&j!==q.a?' (your answer)':'')+'</div>';
@@ -561,14 +604,14 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
       c.fillStyle='#fff'; c.beginPath(); c.arc(80+24+10,196,10,0,7); c.fill();
       c.fillStyle='#fff'; c.textBaseline='middle'; c.fillText('NEET',80+24+20+16,198);
       // title
-      c.textBaseline='alphabetic'; c.fillStyle='#F5C518'; c.font='800 40px '+I; c.fillText('PYQ TEST · '+T.name.toUpperCase(),80,330);
+      c.textBaseline='alphabetic'; c.fillStyle='#F5C518'; c.font='800 40px '+I; c.fillText(MOCK?'FULL NEET MOCK · 180 PYQs':'PYQ TEST · '+T.name.toUpperCase(),80,330);
       c.fillStyle='#fff'; c.font='800 64px '+B;
       var who=(st.who&&st.who.name)? st.who.name.split(' ')[0] : 'My';
       c.fillText(who==='My'?'My score':who+"'s score",80,420);
       // big score
       c.font='800 330px '+B; c.fillStyle='#F5C518'; var sc=String(r.marks); var sw=c.measureText(sc).width;
       c.fillText(sc,80,760);
-      c.font='800 96px '+B; c.fillStyle='#bbbbbb'; c.fillText('/180',80+sw+20,760);
+      c.font='800 96px '+B; c.fillStyle='#bbbbbb'; c.fillText('/'+MAX,80+sw+20,760);
       // stat chips
       var chips=[[r.c,'Correct','#4CD07D'],[r.w,'Wrong','#E2505F'],[r.acc+'%','Accuracy','#F5C518']];
       chips.forEach(function(ch,k){
@@ -579,7 +622,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
       // challenge line
       c.fillStyle='#fff'; c.font='800 86px '+B; c.fillText('Can you',80,1215); c.fillText('beat me?',80,1310);
       c.fillStyle='#F5C518'; c.fillRect(80,1336,520,14);
-      c.fillStyle='#cfcfcf'; c.font='600 38px '+I; c.fillText('45 real NEET PYQs · Free · No login',80,1420);
+      c.fillStyle='#cfcfcf'; c.font='600 38px '+I; c.fillText((MOCK?'Full NEET mock':'45 real NEET PYQs')+' · Free · No login',80,1420);
       // link card
       c.fillStyle='#F5C518'; rr(c,80,1470,920,128,24); c.fill();
       c.fillStyle='#111'; c.font='800 34px '+I; c.fillText('Take the test free →',116,1522);
@@ -609,7 +652,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     if(!cardBlob) return;
     var f=new File([cardBlob],'NEET-score-card.png',{type:'image/png'});
     track('score_card_share',{test:id});
-    navigator.share({files:[f],text:'I scored '+score().marks+'/180 in the NEET '+T.name+' PYQ test. Can you beat me? https://neetpersonalguidance.github.io/meenakshimaam/tests/'}).catch(function(){});
+    navigator.share({files:[f],text:'I scored '+score().marks+'/'+MAX+' in the '+(MOCK?'Full NEET Mock':'NEET '+T.name+' PYQ test')+'. Can you beat me? https://neetpersonalguidance.github.io/meenakshimaam/tests/'}).catch(function(){});
   };
   $('cardDl').addEventListener('click',function(){ track('score_card_download',{test:id}); });
   $('cardClose').onclick=function(){ $('mCard').classList.remove('on'); };

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free NEET PYQ Tests | NEET Guidance by Meenakshi Ma'am</title>
-<meta name="description" content="Free NEET test series: Physics, Chemistry, Botany and Zoology. 45 real NEET PYQs each, with a timer, NEET marking and a chapter-wise scorecard. No login.">
+<meta name="description" content="Free NEET test series: Physics, Chemistry, Botany and Zoology tests with 45 real NEET PYQs each, plus a full 180-question mock, with a timer, NEET marking and a chapter-wise scorecard. No login.">
 <meta property="og:url" content="https://neetpersonalguidance.github.io/meenakshimaam/tests/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free NEET PYQ Tests | Meenakshi Ma'am">
-<meta property="og:description" content="4 tests, 45 real NEET PYQs each. Timer, +4/−1 marking and a chapter-wise scorecard. No login.">
+<meta property="og:description" content="4 subject tests + a full NEET mock, all real PYQs. Timer, +4/−1 marking and a chapter-wise scorecard. No login.">
 <meta property="og:image" content="https://neetpersonalguidance.github.io/meenakshimaam/tests/og-tests.jpg">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,6 +47,8 @@ h1 span{background:#F5C518;padding:0 10px;border-radius:10px;border:3px solid #1
 .t .status{font-size:13px;font-weight:700;border-radius:8px;padding:4px 9px;align-self:flex-start;border:1.5px solid #111;background:#F3F1EA}
 .t .status.p{background:#FFF7D6}.t .status.d{background:#E5F8EE}
 .t .go{margin-top:auto;align-self:stretch;text-align:center}
+.c-mock .im{background:#111;color:#F5C518}.c-mock{grid-column:1/-1}
+.newb{position:absolute;top:14px;right:14px;background:#E6233A;color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:3px 9px;border:1.5px solid #111}
 .c-physics .im{background:#DDEBFF}.c-chemistry .im{background:#FFE3D6}.c-botany .im{background:#DFF3DA}.c-zoology .im{background:#FFDDE7}
 .soon{border-style:dashed;box-shadow:none;background:#FFFDF4;pointer-events:none}
 .soon .im{background:#ECE8DA}
@@ -72,7 +74,7 @@ footer{text-align:center;font-size:13px;color:#666;padding:0 20px 34px}
   <section class="hero">
     <span class="pill">📝 FREE · NO LOGIN</span>
     <h1>NEET PYQ<br><span>Test Series</span></h1>
-    <p>One test per subject, each with 45 real NEET previous-year questions from across the syllabus. Timer, NEET marking, and a chapter-wise scorecard that shows exactly what to revise.</p>
+    <p>One test per subject with 45 real NEET previous-year questions each, plus a full 180-question NEET mock. Timer, NEET marking, and a chapter-wise scorecard that shows exactly what to revise.</p>
     <div class="chips"><b>45 questions</b><b>+4 / −1</b><b>⏱ Timer</b><b>Chapter-wise analysis</b><b>Answers explained</b></div>
   </section>
 
@@ -101,7 +103,8 @@ var TESTS=[
   {id:'physics',name:'Physics',em:'⚡',min:60,ch:'27 chapters · Class 11 + 12'},
   {id:'chemistry',name:'Chemistry',em:'🧪',min:60,ch:'18 chapters · Physical, Organic, Inorganic'},
   {id:'botany',name:'Botany',em:'🌿',min:45,ch:'15 chapters · Class 11 + 12'},
-  {id:'zoology',name:'Zoology',em:'🫀',min:45,ch:'15 chapters · Class 11 + 12'}
+  {id:'zoology',name:'Zoology',em:'🫀',min:45,ch:'15 chapters · Class 11 + 12'},
+  {id:'mock',name:'Full NEET Mock',em:'🏁',min:180,n:180,ch:'Physics · Chemistry · Botany · Zoology',big:true}
 ];
 function load(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
 var h='';
@@ -110,9 +113,10 @@ TESTS.forEach(function(t){
   if(s && s.done && s.unlocked){ status='<span class="status d">Last score: '+(hist.length?hist[hist.length-1].m:'?')+'/180</span>'; go='See scorecard →'; }
   else if(s && s.done){ status='<span class="status p">Submitted · score locked</span>'; go='See my score →'; }
   else if(s && s.endAt && Date.now()<s.endAt){ status='<span class="status p">⏸ In progress</span>'; go='Resume →'; }
-  h+='<a class="t c-'+t.id+'" href="test.html?t='+t.id+'"><div class="im"><div class="em">'+t.em+'</div><h2>'+t.name+'</h2></div><div class="bd"><div class="meta">45 PYQs · '+t.min+' min · 180 marks<br>'+t.ch+'</div>'+status+'<span class="btn y go">'+go+'</span></div></a>';
+  var n=t.n||45, mx=n*4;
+  if(s && s.done && s.unlocked) status='<span class="status d">Last score: '+(hist.length?hist[hist.length-1].m:'?')+'/'+mx+'</span>';
+  h+='<a class="t c-'+t.id+'" href="test.html?t='+t.id+'"><div class="im"><div class="em">'+t.em+'</div><h2>'+t.name+'</h2>'+(t.big?'<span class="newb">NEW</span>':'')+'</div><div class="bd"><div class="meta">'+n+' PYQs · '+(t.min>=60&&t.min%60===0&&t.min>60?(t.min/60)+' hours':t.min+' min')+' · '+mx+' marks<br>'+t.ch+'</div>'+status+'<span class="btn y go">'+go+'</span></div></a>';
 });
-h+='<div class="t soon"><div class="im"><div class="em">🏁</div><h2>Full NEET Mock</h2></div><div class="bd"><div class="meta">180 questions · 3 h 20 min · 720 marks</div><span class="status">Coming soon</span></div></div>';
 document.getElementById('list').innerHTML=h;
 </script>
 </body>
