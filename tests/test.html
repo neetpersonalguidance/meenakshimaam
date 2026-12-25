@@ -150,6 +150,9 @@ input:focus{background:var(--yl);box-shadow:3px 3px 0 var(--y)}
 .cta p{margin:0 0 12px;font-size:14.5px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .hist{font-size:13.5px;color:#444}
+.cardwrap{position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#0B0B0B;aspect-ratio:9/16;max-height:56vh;margin:0 auto}
+.cardwrap img{display:block;width:100%;height:100%;object-fit:contain}
+.cardload{position:absolute;inset:0;display:grid;place-items:center;color:#F5C518;font-weight:700}
 footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40px}
 @media (max-width:420px){.ml{display:none}.ms{display:inline}.card{box-shadow:4px 4px 0 var(--ink)}.qcard,.intro,.sec,.cta{padding:16px}.qtext{font-size:16px}.opt{font-size:15px;padding:11px}.big{font-size:56px}.mbox h3{font-size:21px}.facts{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.actions .btn{font-size:13px;padding:11px 6px}}
 </style>
@@ -249,6 +252,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
       <div><b id="rS">0</b>Skipped</div>
       <div><b id="rAcc">0%</b>Accuracy</div>
     </div>
+    <button class="btn y" id="cardBtn" style="width:100%;margin:0 0 18px;font-size:16px">📸 Share my score card</button>
     <div class="card sec">
       <h2 class="h">Chapter-wise analysis</h2>
       <div id="weak"></div>
@@ -314,6 +318,17 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
       <button type="button" class="btn sm" id="gEdit" style="margin-top:12px">← Edit details</button>
     </div>
   </form>
+</div>
+
+<!-- Score card -->
+<div class="modal" id="mCard">
+  <div class="card mbox" role="dialog" aria-labelledby="mcT" style="max-width:400px">
+    <h3 class="h" id="mcT">Your <span>score card</span></h3>
+    <p>Post it on your story or status and challenge your friends.</p>
+    <div class="cardwrap"><img id="cardImg" alt="Your NEET test score card"><div class="cardload" id="cardLoad">Making your card…</div></div>
+    <div class="row2" style="margin-top:14px"><button class="btn g" id="cardShare">Share</button><a class="btn" id="cardDl" download="NEET-score-card.png">Download</a></div>
+    <button class="btn sm" id="cardClose" style="margin-top:12px">Close</button>
+  </div>
 </div>
 
 <script src="../ga.js" defer></script>
@@ -527,6 +542,79 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 16px 40p
     var b=e.target.closest('button'); if(!b) return; filter=b.getAttribute('data-f');
     Array.prototype.forEach.call(this.children,function(x){ x.classList.toggle('on',x===b); }); renderReview();
   });
+
+  /* -------- shareable score card (1080x1920 story image) -------- */
+  var cardBlob=null, cardURL=null;
+  function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+  function loadImg(src){ return new Promise(function(ok){ var i=new Image(); i.onload=function(){ok(i)}; i.onerror=function(){ok(null)}; i.src=src; }); }
+  function makeCard(){
+    var r=score(), W=1080, H=1920, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var c=cv.getContext('2d');
+    var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"'),document.fonts.load('800 40px Inter'),document.fonts.load('600 40px Inter')]).catch(function(){}) : Promise.resolve();
+    return Promise.all([fontsReady, loadImg('../meenakshi.jpg')]).then(function(res){
+      var ph=res[1], B='"Bricolage Grotesque", Inter, sans-serif', I='Inter, system-ui, sans-serif';
+      // background
+      c.fillStyle='#0B0B0B'; c.fillRect(0,0,W,H);
+      var g=c.createRadialGradient(W*0.5,620,40,W*0.5,620,760); g.addColorStop(0,'rgba(245,197,24,.30)'); g.addColorStop(1,'rgba(245,197,24,0)'); c.fillStyle=g; c.fillRect(0,0,W,H);
+      // NEET badge
+      c.font='900 54px '+I; var bw=c.measureText('NEET').width+24+20+30+16;
+      c.fillStyle='#E6233A'; rr(c,80,150,bw,92,16); c.fill();
+      c.fillStyle='#fff'; c.beginPath(); c.arc(80+24+10,196,10,0,7); c.fill();
+      c.fillStyle='#fff'; c.textBaseline='middle'; c.fillText('NEET',80+24+20+16,198);
+      // title
+      c.textBaseline='alphabetic'; c.fillStyle='#F5C518'; c.font='800 40px '+I; c.fillText('PYQ TEST · '+T.name.toUpperCase(),80,330);
+      c.fillStyle='#fff'; c.font='800 64px '+B;
+      var who=(st.who&&st.who.name)? st.who.name.split(' ')[0] : 'My';
+      c.fillText(who==='My'?'My score':who+"'s score",80,420);
+      // big score
+      c.font='800 330px '+B; c.fillStyle='#F5C518'; var sc=String(r.marks); var sw=c.measureText(sc).width;
+      c.fillText(sc,80,760);
+      c.font='800 96px '+B; c.fillStyle='#bbbbbb'; c.fillText('/180',80+sw+20,760);
+      // stat chips
+      var chips=[[r.c,'Correct','#4CD07D'],[r.w,'Wrong','#E2505F'],[r.acc+'%','Accuracy','#F5C518']];
+      chips.forEach(function(ch,k){
+        var x=80+k*316, y=850; c.fillStyle='#1A1A1A'; rr(c,x,y,288,190,26); c.fill(); c.strokeStyle='#333'; c.lineWidth=3; c.stroke();
+        c.fillStyle=ch[2]; c.font='800 88px '+B; c.fillText(String(ch[0]),x+30,y+108);
+        c.fillStyle='#cfcfcf'; c.font='600 34px '+I; c.fillText(ch[1],x+30,y+160);
+      });
+      // challenge line
+      c.fillStyle='#fff'; c.font='800 86px '+B; c.fillText('Can you',80,1215); c.fillText('beat me?',80,1310);
+      c.fillStyle='#F5C518'; c.fillRect(80,1336,520,14);
+      c.fillStyle='#cfcfcf'; c.font='600 38px '+I; c.fillText('45 real NEET PYQs · Free · No login',80,1420);
+      // link card
+      c.fillStyle='#F5C518'; rr(c,80,1470,920,128,24); c.fill();
+      c.fillStyle='#111'; c.font='800 34px '+I; c.fillText('Take the test free →',116,1522);
+      c.font='600 31px '+I; c.fillText('neetpersonalguidance.github.io/meenakshimaam/tests',116,1570);
+      // brand row with photo
+      var py=1690;
+      if(ph){ c.save(); c.beginPath(); c.arc(150,py+50,70,0,7); c.closePath(); c.clip();
+        var s2=Math.max(140/ph.width,140/ph.height)*1.15, dw=ph.width*s2, dh=ph.height*s2; c.drawImage(ph,150-dw/2,py+50-70-dh*0.04,dw,dh); c.restore();
+        c.strokeStyle='#F5C518'; c.lineWidth=6; c.beginPath(); c.arc(150,py+50,72,0,7); c.stroke(); }
+      c.fillStyle='#fff'; c.font='800 40px '+I; c.fillText('NEET Guidance by Meenakshi Ma\'am',250,py+40);
+      c.fillStyle='#25D366'; c.font='700 34px '+I; c.fillText('WhatsApp 96062 53579',250,py+92);
+      return new Promise(function(ok){ cv.toBlob(function(b){ ok(b); },'image/png'); });
+    });
+  }
+  $('cardBtn').onclick=function(){
+    $('mCard').classList.add('on'); $('cardLoad').hidden=false; $('cardImg').removeAttribute('src');
+    track('score_card_open',{test:id});
+    makeCard().then(function(b){
+      cardBlob=b; if(cardURL) URL.revokeObjectURL(cardURL); cardURL=URL.createObjectURL(b);
+      $('cardImg').src=cardURL; $('cardDl').href=cardURL; $('cardLoad').hidden=true;
+      var f=new File([b],'NEET-score-card.png',{type:'image/png'});
+      var can=!!(navigator.canShare && navigator.canShare({files:[f]}));
+      $('cardShare').hidden=!can; $('cardShare').parentNode.style.gridTemplateColumns=can?'1fr 1fr':'1fr';
+    });
+  };
+  $('cardShare').onclick=function(){
+    if(!cardBlob) return;
+    var f=new File([cardBlob],'NEET-score-card.png',{type:'image/png'});
+    track('score_card_share',{test:id});
+    navigator.share({files:[f],text:'I scored '+score().marks+'/180 in the NEET '+T.name+' PYQ test. Can you beat me? https://neetpersonalguidance.github.io/meenakshimaam/tests/'}).catch(function(){});
+  };
+  $('cardDl').addEventListener('click',function(){ track('score_card_download',{test:id}); });
+  $('cardClose').onclick=function(){ $('mCard').classList.remove('on'); };
+  $('mCard').addEventListener('click',function(e){ if(e.target.id==='mCard') $('mCard').classList.remove('on'); });
+
   $('retakeBtn').onclick=function(){ st=fresh(); save(KEY,st); track('test_start',{test:id,retake:1}); startExam(); };
 
   document.addEventListener('keydown',function(e){
